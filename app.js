@@ -195,7 +195,7 @@
   const chipsOf = r => {
     const L = LC.S.camp.labels; let o = '';
     for (const k of LC.CUR) if (r && r[k]) o += `<span class="rch" title="${esc(L[k])}">${ico(k)}<b>${r[k]}</b></span>`;
-    for (const id of (r && r.items) || []) { const i = LC.item(id); if (i) o += `<span class="rch it" style="--rc:${LC.RAR[i.rarity].c}" title="${esc(i.name)}"><i style="${LC.bg(i.img)}">${i.img ? '' : '?'}</i></span>`; }
+    for (const id of (r && r.items) || []) { const i = LC.item(id) && view(LC.item(id)); if (i) o += `<span class="rch it" style="--rc:${LC.RAR[i.rarity].c}" title="${esc(i.name)}"><i style="${LC.bg(i.img)}">${i.img ? '' : '?'}</i></span>`; }
     return o;
   };
 
@@ -222,12 +222,14 @@
   const effChip = (id, extra = '', fallback = '') => { const e = effOf(id); if (!e) return fallback ? `<span class="eff neutral">${esc(fallback)}${extra}</span>` : ''; return `<span class="eff ${esc(e.kind || 'neutral')}" title="${esc(e.desc || e.name)}">${e.icon ? `<img src="${LC.url(e.icon)}" alt="">` : '<i></i>'}<b>${esc(e.name)}</b>${extra}</span>`; };
   const effList = l => (l || []).map(x => effChip(x.eff, [x.val ? ` <em>${esc(x.val)}</em>` : '', x.turns ? ` <small>${esc(x.turns)}t</small>` : ''].join(''), x.text || '')).filter(Boolean).join('') + (l || []).filter(x => !x.eff && x.text && false).join('');
 
-  /* ficha completa de uma ID/EGO (usada no acervo, no modal e na prévia do mestre) */
-  LC.fichaHTML = (it, o = {}) => {
-    const c = LC.S.camp, R = LC.RAR[it.rarity] || LC.RAR[1], sn = LC.sinner(it.sinner), mine = LC.owns(it.id), n = LC.S.st.inv[it.id] || (mine ? 1 : 0);
-    const mask = it.secret && it.name === '???';
+  /* itens secretos que o jogador ainda não tem aparecem como ??? */
+  const view = it => LC.S.mode === 'player' && it.secret && !LC.owns(it.id) ? { ...it, name: '???', img: '', icon: '' } : it;
+
+  const ID_STATS = [['hp', 'Vida', 'stat-hp'], ['speed', 'Velocidade', 'stat-speed'], ['def', 'Defesa', 'stat-def']];
+
+  /* blocos de informação de uma ID/EGO (ficha e tela do pecador) */
+  const fichaSecs = it => {
     let i = 0; const sec = (cls, html) => html ? `<section class="f-sec ${cls}" style="--i:${i++}">${html}</section>` : '';
-    const sins = [...new Set([it.sin, ...(it.sins || [])].filter(Boolean))];
     const attrs = (it.attrs || []).filter(a => a.k);
     const res = (it.resist || []).filter(r => r.dmg);
     const effs = (it.effects || []).map(id => effChip(id)).join('');
@@ -239,6 +241,24 @@
         ${(k.effects || []).length ? `<div class="effs">${effList(k.effects)}</div>` : ''}</div>`).join('');
     const ps = (it.passives || []).map((k, ix) => `<div class="sk pas" style="--i:${ix}"><div class="sk-h"><span class="sk-k">Passiva</span><b>${esc(k.name || 'Sem nome')}</b></div>
         ${k.cond ? `<div class="sk-c"><i>CONDIÇÃO</i> ${esc(k.cond)}</div>` : ''}${k.desc ? `<p>${LC.nl2br(k.desc)}</p>` : ''}${(k.effects || []).length ? `<div class="effs">${effList(k.effects)}</div>` : ''}</div>`).join('');
+    const stats = it.type === 'ID' || ID_STATS.some(([k]) => it[k]) ? `<div class="stats">${ID_STATS.map(([k, n, ic]) => `<div class="stat"><img src="${LC.ui(ic)}" alt=""><b>${esc(it[k] || '—')}</b><small>${n}</small></div>`).join('')}</div>` : '';
+    return [
+      sec('f-st', stats),
+
+      sec('f-d', it.desc ? `<p class="f-desc">${LC.nl2br(it.desc)}</p>` : ''),
+      sec('f-a', attrs.length ? `<h5>ATRIBUTOS</h5><div class="f-attrs">${attrs.map(a => `<div><small>${esc(a.k)}</small><b>${esc(a.v)}</b></div>`).join('')}</div>` : ''),
+      sec('f-r', res.length ? `<h5>RESISTÊNCIAS</h5><div class="f-res">${res.map(r => `<span class="rs ${esc(r.level || 'normal')}"><img src="${LC.ui('dmg-' + r.dmg)}" alt=""><b>${esc(DMGN[r.dmg] || '')}</b><em>${esc((RES_LV.find(x => x[0] === r.level) || ['', 'Normal'])[1])}${r.mult ? ' · ' + esc(r.mult) : ''}</em></span>`).join('')}</div>` : ''),
+      sec('f-e', effs ? `<h5>EFEITOS</h5><div class="effs">${effs}</div>` : ''),
+      sec('f-s', sk ? `<h5>HABILIDADES</h5>${sk}` : ''),
+      sec('f-p', ps ? `<h5>PASSIVAS</h5>${ps}` : ''),
+      sec('f-x', (it.extra || []).filter(x => x.k).length || it.info ? `<h5>INFORMAÇÕES</h5>${it.info ? `<p class="f-desc">${LC.nl2br(it.info)}</p>` : ''}${(it.extra || []).filter(x => x.k).map(x => `<div class="kv"><small>${esc(x.k)}</small><span>${esc(x.v)}</span></div>`).join('')}` : '')].join('');
+  };
+
+  /* ficha completa de uma ID/EGO (usada no acervo, no modal e na prévia do mestre) */
+  LC.fichaHTML = (it, o = {}) => {
+    const c = LC.S.camp, R = LC.RAR[it.rarity] || LC.RAR[1], sn = LC.sinner(it.sinner), mine = LC.owns(it.id), n = LC.S.st.inv[it.id] || (mine ? 1 : 0);
+    const mask = it.secret && it.name === '???';
+    const sins = [...new Set([it.sin, ...(it.sins || [])].filter(Boolean))];
     return `<div class="ficha ${o.cls || ''} ${mask ? 'masked' : ''}" style="--rc:${R.c}">
       <div class="f-art ${it.img ? '' : 'noimg'}">${it.img && !mask ? LC.artImg(it.img, it.art, 'f-artimg') : `<div class="f-q">?</div>`}<i class="f-shade"></i>
         <div class="f-badges">${LC.rarImg(it.rarity)}${it.tier ? `<img src="${LC.ui('tier-' + it.tier)}" title="Tier ${it.tier}" alt="">` : ''}</div>
@@ -247,27 +267,30 @@
         ${o.back ? `<button class="fbk" data-back>‹ ${esc(o.back)}</button>` : ''}
         <div class="f-head" style="--i:0"><small>${esc(it.type)}${sn && !mask ? ' · ' + esc(sn.name) : ''}${it.owner ? ' · EXCLUSIVA' : ''}</small><h2>${mask ? '???' : esc(it.name)}</h2>
           <div class="f-tags">${sins.map(k => `<span class="bdg"><img src="${LC.ui('sin-' + k)}" alt="">${esc(SINN[k] || k)}</span>`).join('')}${it.dmg ? `<span class="bdg"><img src="${LC.ui('dmg-' + it.dmg)}" alt="">${esc(DMGN[it.dmg] || '')}</span>` : ''}</div>
-          <div class="f-own ${mine ? 'yes' : ''}">${mine ? `Você possui${n > 1 ? ' ×' + n : ''}` : 'Você ainda não possui'}</div></div>
-        ${mask ? `<section class="f-sec" style="--i:1"><p class="f-desc">Este conteúdo é secreto até você obtê-lo.</p></section>` : [
-      sec('f-d', it.desc ? `<p class="f-desc">${LC.nl2br(it.desc)}</p>` : ''),
-      sec('f-a', attrs.length ? `<h5>ATRIBUTOS</h5><div class="f-attrs">${attrs.map(a => `<div><small>${esc(a.k)}</small><b>${esc(a.v)}</b></div>`).join('')}</div>` : ''),
-      sec('f-r', res.length ? `<h5>RESISTÊNCIAS</h5><div class="f-res">${res.map(r => `<span class="rs ${esc(r.level || 'normal')}"><img src="${LC.ui('dmg-' + r.dmg)}" alt=""><b>${esc(DMGN[r.dmg] || '')}</b><em>${esc((RES_LV.find(x => x[0] === r.level) || ['', 'Normal'])[1])}${r.mult ? ' · ' + esc(r.mult) : ''}</em></span>`).join('')}</div>` : ''),
-      sec('f-e', effs ? `<h5>EFEITOS</h5><div class="effs">${effs}</div>` : ''),
-      sec('f-s', sk ? `<h5>HABILIDADES</h5>${sk}` : ''),
-      sec('f-p', ps ? `<h5>PASSIVAS</h5>${ps}` : ''),
-      sec('f-x', (it.extra || []).filter(x => x.k).length || it.info ? `<h5>INFORMAÇÕES</h5>${it.info ? `<p class="f-desc">${LC.nl2br(it.info)}</p>` : ''}${(it.extra || []).filter(x => x.k).map(x => `<div class="kv"><small>${esc(x.k)}</small><span>${esc(x.v)}</span></div>`).join('')}` : '')].join('')}
+          <div class="f-own ${mine ? 'yes' : ''}">${mine ? `Você possui${n > 1 ? ' ×' + n : ''}` : LC.S.mode === 'player' ? 'Você ainda não possui' : it.owner ? 'Só ' + esc((c.players.find(p => p.id === it.owner) || {}).name || '—') + ' consegue pegar' : 'Qualquer jogador pode conseguir'}</div></div>
+        ${mask ? `<section class="f-sec" style="--i:1"><p class="f-desc">Este conteúdo é secreto até você obtê-lo.</p></section>` : fichaSecs(it)}
       </div></div>`;
   };
 
+  /* jogador vê só o que é dele; o mestre vê tudo */
+  const shown = i => LC.S.mode !== 'player' || LC.owns(i.id);
+
   const sinStage = id => {
     const c = LC.S.camp, s = LC.sinner(id), idx = c.sinners.findIndex(x => x.id === id) + 1; if (!s) return '';
-    const ok = visibleSinner(id), its = c.items.filter(i => i.sinner === id && !(i.secret && i.name === '???')).sort((a, b) => (a.order || 0) - (b.order || 0));
-    return `<div class="sstage-in ${ok ? '' : 'lock'}" data-edit="sinners:${s.id}">
-      <div class="sst-art ${s.img && ok ? '' : 'noimg'}">${s.img && ok ? LC.artImg(s.img, s.art, 'sst-img') : '<div class="f-q">?</div>'}<i class="sst-shade"></i></div>
-      <div class="sst-info"><small>LCB · ${String(idx).padStart(2, '0')}/${String(c.sinners.length).padStart(2, '0')}</small><h2>${ok ? esc(s.name) : '???'}</h2>
-        ${ok ? `<div class="stats">${LC.STATS.map(([k, n, ic]) => `<div class="stat" title="${n}"><img src="${LC.ui(ic)}" alt=""><b>${s[k] || 0}</b><small>${n}</small></div>`).join('')}</div>` : ''}
-        <p>${ok ? LC.nl2br(s.desc || 'Sem descrição.') : 'Você ainda não possui este pecador.'}</p>
-        ${ok && its.length ? `<h5>IDs / EGOs</h5><div class="sdet-i">${its.map(i => `<div class="mini ${LC.owns(i.id) ? '' : 'lock'}" style="--rc:${LC.RAR[i.rarity].c}" data-ficha="${i.id}"><span class="${i.img ? '' : 'noimg'}" style="${LC.bg(i.img)}">${i.img ? '' : '?'}</span><b>${esc(i.name)}</b></div>`).join('')}</div>` : ''}</div></div>`;
+    const ok = visibleSinner(id), its = ok ? c.items.filter(i => i.sinner === id && shown(i) && !(i.secret && i.name === '???')).sort((a, b) => (a.order || 0) - (b.order || 0)) : [];
+    const it = its.find(i => i.id === LC.S.sinPick), img = it ? it.img : s.img, art = it ? it.art : s.art;
+    const num = `LCB · ${String(idx).padStart(2, '0')}/${String(c.sinners.length).padStart(2, '0')}`;
+    const strip = its.length ? `<div class="idstrip">
+        <button class="idc base ${it ? '' : 'on'}" data-idpick=""><span>${s.img ? LC.artImg(s.img, s.art) : '?'}</span><b>Pecador</b></button>
+        ${its.map(i => `<button class="idc ${it && it.id === i.id ? 'on' : ''}" style="--rc:${(LC.RAR[i.rarity] || LC.RAR[1]).c}" data-idpick="${i.id}" data-edit="items:${i.id}"><span>${i.img ? LC.artImg(i.img, i.art) : '?'}</span>${LC.rarImg(i.rarity)}<b>${esc(i.name)}</b></button>`).join('')}</div>` : '';
+    const sins = it ? [...new Set([it.sin, ...(it.sins || [])].filter(Boolean))] : [];
+    const tags = it ? `<div class="f-tags">${sins.map(k => `<span class="bdg"><img src="${LC.ui('sin-' + k)}" alt="">${esc(SINN[k] || k)}</span>`).join('')}${it.dmg ? `<span class="bdg"><img src="${LC.ui('dmg-' + it.dmg)}" alt="">${esc(DMGN[it.dmg] || '')}</span>` : ''}</div>` : '';
+    return `<div class="sstage-in ${ok ? '' : 'lock'}" style="--rc:${it ? (LC.RAR[it.rarity] || LC.RAR[1]).c : '#9a6630'}" data-edit="sinners:${s.id}">
+      <div class="sst-art ${img && ok ? '' : 'noimg'}">${img && ok ? LC.artImg(img, art, 'sst-img') : '<div class="f-q">?</div>'}<i class="sst-shade"></i>
+        ${it ? `<div class="f-badges">${LC.rarImg(it.rarity)}${it.tier ? `<img src="${LC.ui('tier-' + it.tier)}" alt="">` : ''}</div>` : ''}</div>
+      <div class="sst-info"><small>${num}${it ? ' · ' + esc(s.name) + ' · ' + esc(it.type) : ''}</small><h2>${it ? esc(it.name) : ok ? esc(s.name) : '???'}</h2>
+        ${strip}
+        ${it ? tags + fichaSecs(it) : `<p>${ok ? LC.nl2br(s.desc || '') : 'Você ainda não possui este pecador.'}</p>${ok && !its.length ? `<p class="empty s">${LC.S.mode === 'player' ? 'Você ainda não tem nenhum ID deste pecador.' : 'Nenhum ID ligado a este pecador.'}</p>` : ''}`}</div></div>`;
   };
   function updateSinStage() {
     const S = LC.S, st = $('#sstage', $('#stage')); if (!st) return LC.render();
@@ -278,14 +301,14 @@
   const itemSort = (a, b) => (a.order || 0) - (b.order || 0) || b.rarity - a.rarity || String(a.name).localeCompare(b.name);
   const acvCards = () => {
     const S = LC.S, c = S.camp, f = S.filter || 'ALL', q = (S.q || '').trim().toLowerCase();
-    const list = c.items.filter(i => !i.foreign && (f === 'ALL' || (f === 'MINE' ? LC.owns(i.id) : i.type === f)) && (!q || (i.name + ' ' + (i.desc || '')).toLowerCase().includes(q))).sort(itemSort);
+    const list = c.items.filter(i => !i.foreign && shown(i) && (f === 'ALL' || (f === 'MINE' ? LC.owns(i.id) : i.type === f)) && (!q || (i.name + ' ' + (i.desc || '')).toLowerCase().includes(q))).sort(itemSort);
     return list.length ? list.map(i => {
       const o = LC.owns(i.id), R = LC.RAR[i.rarity] || LC.RAR[1], mk = i.secret && i.name === '???';
       return `<div class="ac ${o ? '' : 'lock'}" style="--rc:${R.c}" data-ficha="${i.id}" data-edit="items:${i.id}">
           <div class="ac-art ${i.img && !mk ? '' : 'noimg'}">${i.img && !mk ? LC.artImg(i.img, i.art) : '?'}</div>
           <div class="ac-r">${LC.rarImg(i.rarity)}</div>${!mk && i.tier ? `<img class="ac-tier" src="${LC.ui('tier-' + i.tier)}" alt="">` : ''}${!mk && i.sin ? `<img class="ac-sin" src="${LC.ui('sin-' + i.sin)}" alt="">` : ''}${o ? `<div class="ac-n">×${LC.S.st.inv[i.id] || 1}</div>` : ''}
           <div class="ac-t">${mk ? '' : esc(i.type)}${i.owner ? ' · SEU' : ''}</div><div class="ac-name">${mk ? '???' : esc(i.name)}</div></div>`;
-    }).join('') : `<p class="empty">${c.items.length ? 'Nada encontrado com esse filtro.' : 'O mestre ainda não publicou IDs ou EGOs.'}</p>`;
+    }).join('') : `<p class="empty">${c.items.some(shown) ? 'Nada encontrado com esse filtro.' : S.mode === 'player' ? 'Você ainda não tem nenhum ID ou EGO.' : 'O mestre ainda não publicou IDs ou EGOs.'}</p>`;
   };
   const drawAcv = () => { const e = $('.acv', $('#stage')); if (e) e.innerHTML = acvCards(); };
 
@@ -308,7 +331,7 @@
     let body = '';
     if (tab === 'sinners') {
       if (!S.selSin || !LC.sinner(S.selSin)) S.selSin = (c.sinners.find(s => visibleSinner(s.id)) || c.sinners[0] || {}).id;
-      const affHTML = `<div class="aff"><h6>AFINIDADES</h6><div class="aff-g">${LC.SINS.map(([k, n]) => { const all = c.items.filter(i => i.sin === k && !i.foreign), got = all.filter(i => LC.owns(i.id)).length; return `<div class="aff-r" title="${n}"><img src="${LC.ui('sin-' + k)}" alt=""><b>x${got}/${all.length}</b></div>`; }).join('')}</div></div>`;
+      const affHTML = `<div class="aff"><h6>AFINIDADES</h6><div class="aff-g">${LC.SINS.map(([k, n]) => { const all = c.items.filter(i => i.sin === k && !i.foreign && shown(i)), got = all.filter(i => LC.owns(i.id)).length; return `<div class="aff-r" title="${n}"><img src="${LC.ui('sin-' + k)}" alt=""><b>x${S.mode === 'player' ? got : got + '/' + all.length}</b></div>`; }).join('')}</div></div>`;
       body = `<div class="sin-wrap"><div class="sstage" id="sstage">${sinStage(S.selSin)}</div><div class="sin-side"><div class="sroster">${c.sinners.map(s => {
         const ok = visibleSinner(s.id);
         return `<button class="sc ${ok ? '' : 'lock'} ${s.id === S.selSin ? 'on' : ''}" data-sinner="${s.id}" title="${ok ? esc(s.name) : '???'}">
@@ -318,8 +341,8 @@
       body = `<div class="fwrap">${LC.fichaHTML(LC.item(S.ficha), { back: 'ACERVO' })}</div>`;
     } else if (tab === 'acervo') {
       const f = S.filter || 'ALL', got = c.items.filter(i => LC.owns(i.id)).length, tot = c.items.filter(i => !i.foreign).length;
-      body = `<div class="acv-bar"><div class="chips">${[['ALL', 'TODOS'], ['MINE', 'MEUS'], ['ID', 'ID'], ['EGO', 'EGO']].map(([k, l]) => `<button class="${f === k ? 'on' : ''}" data-filter="${k}">${l}</button>`).join('')}</div>
-        <input class="acv-q" id="acvq" type="search" placeholder="Pesquisar…" value="${esc(S.q || '')}" autocomplete="off"><span>${got}/${tot} seus</span></div>
+      body = `<div class="acv-bar"><div class="chips">${[['ALL', 'TODOS'], ...(S.mode === 'player' ? [] : [['MINE', 'MEUS']]), ['ID', 'ID'], ['EGO', 'EGO']].map(([k, l]) => `<button class="${f === k ? 'on' : ''}" data-filter="${k}">${l}</button>`).join('')}</div>
+        <input class="acv-q" id="acvq" type="search" placeholder="Pesquisar…" value="${esc(S.q || '')}" autocomplete="off"><span>${S.mode === 'player' ? got + ' no total' : got + '/' + tot + ' seus'}</span></div>
         <div class="scroll acv">${acvCards()}</div>`;
     } else body = recursosView();
     return shell(left, body, 'pad');
@@ -363,7 +386,7 @@
     if (!bs.length) return shell('', '<p class="empty">Nenhuma extração disponível. O mestre ainda não criou banners.</p>');
     if (!S.sub || !bs.find(b => b.id === S.sub)) S.sub = bs[0].id;
     const b = bs.find(x => x.id === S.sub), rt = LC.rates(b);
-    const feat = rt.filter(x => x.featured);
+    const feat = rt.filter(x => x.featured).map(x => ({ ...x, item: view(x.item) }));
     const cur = b.currency || 'tickets';
     const pityLeft = (+b.pityN || 0) > 0 ? Math.max(0, b.pityN - (st.pity[b.id] || 0)) : null;
     const can = n => (st.wallet[cur] || 0) >= (n >= 10 ? +b.cost10 : +b.cost1) && rt.length;
@@ -443,13 +466,13 @@
   /* ---------- Ações ---------- */
   LC.go = (page, sub = null) => {
     LC.unm = false;
-    LC.S.page = page; LC.S.sub = sub; LC.S.sel = null; LC.S.ficha = null; LC.sfx[page === 'window' ? 'back' : 'nav'](); LC.render();
+    LC.S.page = page; LC.S.sub = sub; LC.S.sel = null; LC.S.ficha = null; LC.S.sinPick = null; LC.sfx[page === 'window' ? 'back' : 'nav'](); LC.render();
   };
 
-  function itemModal(it) { LC.modal(LC.fichaHTML(it, { cls: 'in-modal' }), 'wide ficha-modal'); }
+  function itemModal(it) { LC.modal(LC.fichaHTML(view(it), { cls: 'in-modal' }), 'wide ficha-modal'); }
 
   function ratesModal(b) {
-    const rt = LC.rates(b);
+    const rt = LC.rates(b).map(x => ({ ...x, item: view(x.item) }));
     const by = r => rt.filter(x => x.item.rarity === r);
     const html = [3, 2, 1].map(r => { const l = by(r); if (!l.length) return ''; const tot = l.reduce((s, x) => s + x.pct, 0);
       return `<div class="rt-g" style="--rc:${LC.RAR[r].c}"><h5>${LC.rarImg(r, 'rarimg sm')} ${LC.RAR[r].n}<span>${tot.toFixed(2)}%</span></h5>${l.map(x => `<div class="rt-i"><span>${esc(x.item.name)} <small>${esc(x.item.type)}</small>${x.featured ? ' <i>★</i>' : ''}</span><b>${x.pct.toFixed(2)}%</b></div>`).join('')}</div>`; }).join('');
@@ -523,7 +546,7 @@
         const ed = e.target.closest('[data-edit]');
         if (ed && !e.target.closest('.modal,.toast')) { e.preventDefault(); e.stopPropagation(); LC.openPanel(ed.dataset.edit); return; }
       }
-      const t = e.target.closest('[data-go],[data-act],[data-back],[data-ficha],[data-tab],[data-slot],[data-sinner],[data-item],[data-item-info],[data-doc],[data-banner],[data-mode],[data-mk],[data-filter],[data-cat],[data-mrow],[data-shopitem]');
+      const t = e.target.closest('[data-go],[data-act],[data-back],[data-ficha],[data-idpick],[data-tab],[data-slot],[data-sinner],[data-item],[data-item-info],[data-doc],[data-banner],[data-mode],[data-mk],[data-filter],[data-cat],[data-mrow],[data-shopitem]');
       if (!t) return; LC.sfx.click(); const d = t.dataset;
       if (d.go) { const [pg, sub] = d.go.split(':'); return LC.go(pg, sub || null); }
       if (d.mode) { S.dMode = d.mode; S.dMk = null; return LC.render(); }
@@ -531,7 +554,8 @@
       if (d.tab) { S.sub = d.tab; S.ficha = null; return LC.render(); }
       if (d.filter) { S.filter = d.filter; return LC.render(); }
       if (d.slot) { S.focusP = S.focusP === d.slot ? null : d.slot; return updateTV(); }
-      if (d.sinner) { if (S.selSin === d.sinner) return; S.selSin = d.sinner; return updateSinStage(); }
+      if (d.sinner) { if (S.selSin === d.sinner) return; S.selSin = d.sinner; S.sinPick = null; return updateSinStage(); }
+      if (d.idpick !== undefined) { S.sinPick = d.idpick || null; return updateSinStage(); }
       if (d.ficha) { S.sub = 'acervo'; S.ficha = d.ficha; S.page = 'sinners'; return LC.render(); }
       if (d.back !== undefined) { S.ficha = null; return LC.render(); }
       if (d.itemInfo) return itemModal(LC.item(d.itemInfo));
