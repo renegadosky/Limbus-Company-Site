@@ -118,8 +118,9 @@
         F.text(i, 'name', 'Nome'), F.select(i, 'sinner', 'Pecador', [['', '— nenhum —'], ...c.sinners.map(s => [s.id, s.name])]),
         h('div', { class: 'grid3' }, F.select(i, 'sin', 'Pecado / afinidade', [['', '—'], ...LC.SINS]), F.select(i, 'dmg', 'Tipo de dano', [['', '—'], ...LC.DMG]), F.select(i, 'tier', 'Tier', [[0, '—'], [1, 'I'], [2, 'II'], [3, 'III'], [4, 'IV'], [5, 'V']])),
         F.area(i, 'desc', 'Descrição', 3)),
-      sec('Quem tem', F.select(i, 'owner', 'Pertence a (exclusivo de um jogador)', [['', 'Acervo geral (sai na extração / dispensa)'], ...c.players.map(p => [p.id, p.name + ' — só este jogador vê e possui'])]),
-        note('Se outro jogador sortear um item exclusivo, ele vira shard. O slot é preenchido pela ordem de entrada (o 1º que entrar, sem contar você, é o Jogador 1).'),
+      sec('Vida, velocidade e defesa (deste ID)', h('div', { class: 'grid3' }, F.text(i, 'hp', 'Vida', 'ex.: 80'), F.text(i, 'speed', 'Velocidade', 'ex.: 3-6'), F.text(i, 'def', 'Defesa', 'ex.: 2'))),
+      sec('De quem é', F.select(i, 'owner', 'De qual jogador é este ID', [['', 'De todos (qualquer um pode conseguir)'], ...c.players.map(p => [p.id, p.name + ' — só ele pode conseguir'])]),
+        note('Isto NÃO coloca no inventário. Ele precisa conseguir na extração, na dispensa, num código ou numa recompensa (para entregar direto, mande pela Caixa de entrada). Se outro jogador sortear, vira shard. O slot é preenchido pela ordem de entrada (o 1º que entrar, sem contar você, é o Jogador 1).'),
         h('div', { class: 'grid3' }, F.check(i, 'active', 'Ativo'), F.check(i, 'secret', 'Secreto até obter (???)'), F.num(i, 'order', 'Ordem'))),
       sec('Arte', F.img(i, 'img', 'Arte (card e ficha)', 'art'), F.frame(i, 'img', 'art', 'Enquadramento', 0.74), F.img(i, 'icon', 'Ícone pequeno (opcional)', 'icon')),
       sec('Atributos', sub(i.attrs, { add: 'Atributo', make: () => ({ k: '', v: '' }), label: a => a.k || 'Atributo', row: a => h('div', { class: 'grid2' }, F.text(a, 'k', 'Nome'), F.text(a, 'v', 'Valor')) })),
@@ -187,13 +188,13 @@
   /* ---------- Abas ---------- */
   // IDs/EGOs exclusivos de um slot de jogador (atribuição rápida)
   function ownedBox(p) {
-    const box = h('div', { class: 'fld' }, h('span', {}, 'IDs / EGOs exclusivos deste jogador (só ele vê e possui)'));
+    const box = h('div', { class: 'fld' }, h('span', {}, 'IDs / EGOs que só este jogador pode conseguir (não entram no inventário sozinhos)'));
     const chips = h('div', { class: 'chips' }), pick = h('div', { class: 'row' });
     const draw = () => {
       const c = LC.S.camp, mine = c.items.filter(i => i.owner === p.id);
       chips.replaceChildren(...(mine.length ? mine.map(i => h('span', { class: 'chip' }, `[${LC.RAR[i.rarity].l}] ${i.type} · ${i.name}`, h('b', { title: 'Remover do jogador', onclick: () => { i.owner = ''; draw(); touch(); } }, '✕'))) : [h('em', {}, 'nenhum ainda')]));
       const free = c.items.filter(i => !i.owner);
-      const sel = h('select', {}, h('option', { value: '' }, free.length ? '+ dar ID/EGO exclusivo...' : (c.items.length ? 'todos já têm dono' : 'crie IDs/EGOs primeiro')), free.map(i => h('option', { value: i.id }, `[${LC.RAR[i.rarity].l}] ${i.type} · ${i.name}`)));
+      const sel = h('select', {}, h('option', { value: '' }, free.length ? '+ marcar ID/EGO como dele...' : (c.items.length ? 'todos já têm dono' : 'crie IDs/EGOs primeiro')), free.map(i => h('option', { value: i.id }, `[${LC.RAR[i.rarity].l}] ${i.type} · ${i.name}`)));
       sel.onchange = () => { const it = c.items.find(x => x.id === sel.value); if (it) { it.owner = p.id; draw(); touch(); } };
       pick.replaceChildren(sel);
     };
@@ -241,7 +242,7 @@
     sinners: ['Pecadores', () => {
       const c = LC.S.camp;
       return [note('Suba a imagem de cada pecador (retrato em pé fica melhor). Quem o jogador não possui vira “?” automaticamente.'),
-      list(c.sinners, { title: s => s.name, addLabel: 'Novo pecador', make: () => ({ id: LC.uid('s'), name: 'Pecador', img: '', desc: '', hp: 0, speed: 0, def: 0, sanity: 0 }), body: s => [F.text(s, 'name', 'Nome'), F.img(s, 'img', 'Imagem', 'card'), F.frame(s, 'img', 'art', 'Enquadramento do retrato', 0.9), h('div', { class: 'grid4' }, ...LC.STATS.map(([k, n]) => F.num(s, k, n))), F.area(s, 'desc', 'Descrição')] })];
+      list(c.sinners, { title: s => s.name, addLabel: 'Novo pecador', make: () => ({ id: LC.uid('s'), name: 'Pecador', img: '', desc: '', hp: 0, speed: 0, def: 0, sanity: 0 }), body: s => [F.text(s, 'name', 'Nome'), F.img(s, 'img', 'Imagem', 'card'), F.frame(s, 'img', 'art', 'Enquadramento do retrato', 0.9), F.area(s, 'desc', 'Descrição')] })];
     }],
     news: ['Notícias', () => {
       const c = LC.S.camp;
@@ -358,7 +359,7 @@
       const give = (k, n) => h('button', { type: 'button', class: 'mb ghost', onclick: () => { st.wallet[k] = (st.wallet[k] || 0) + n; LC.saveState(); touch(); } }, `+${n} ${c.labels[k]}`);
       const pname = pid => (c.players.find(p => p.id === pid) || {}).name;
       const mem = (S.members || []).map(m => {
-        const w = (m.st && m.st.wallet) || {}, inv = (m.st && m.st.inv) || {}, nItems = Object.keys(inv).filter(k => inv[k] > 0).length + c.items.filter(i => i.owner && i.owner === m.slot).length;
+        const w = (m.st && m.st.wallet) || {}, inv = (m.st && m.st.inv) || {}, nItems = Object.keys(inv).filter(k => inv[k] > 0).length;
         const taken = new Set((S.members || []).filter(x => x.uid !== m.uid && x.slot).map(x => x.slot));
         const sel = h('select', {}, h('option', { value: '' }, '— sem personagem —'), ...c.players.map(p => h('option', { value: p.id, selected: m.slot === p.id, disabled: taken.has(p.id) }, p.name + (taken.has(p.id) ? ' (ocupado)' : ''))));
         return h('div', { class: 'mem' },
