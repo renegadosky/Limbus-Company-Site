@@ -757,3 +757,20 @@ body.panel-open #viewport { right: 560px; }
 
 #mute { position: fixed; right: 8px; bottom: 22px; z-index: 99999; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #5b4630; background: rgba(12,8,5,.85); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; padding: 0; }
 #mute:hover { border-color: #ff8a1f; } #mute.off { opacity: .7; border-color: #a33; }
+
+/* tela do pecador: faixa de IDs; o ID escolhido toma o lugar do pecador */
+.sstage .sst-art { width: 42%; overflow: hidden; }
+.sstage .sst-info { min-width: 0; }
+.sstage .sst-info h2 { font-size: 46px; }
+.idstrip { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.idc { position: relative; width: 108px; height: 140px; flex: none; padding: 0; overflow: hidden; border: 3px solid var(--rc, #9a6630); border-radius: 6px; background: #140c07; color: #fff; cursor: pointer; }
+.idc > span { position: absolute; inset: 0; display: grid; place-items: center; font: 44px var(--fh); color: #4b3a28; }
+.idc .rarimg { position: absolute; top: 4px; left: 4px; height: 24px; z-index: 1; }
+.idc b { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 14px 3px 3px; background: linear-gradient(transparent, #000 60%); font-weight: normal; font-size: 16px; line-height: 1; }
+.idc.on { box-shadow: 0 0 0 3px #ff9a2e, 0 0 16px #ff9a2e; }
+.stats { grid-template-columns: repeat(3, 1fr); }
+.sstage .sst-info { padding: 16px 22px; }
+.sstage .sst-info h2 { font-size: 38px; margin: 2px 0 10px; }
+.idstrip { margin-bottom: 10px; } .idc { width: 88px; height: 112px; } .idc b { font-size: 13px; } .idc .rarimg { height: 18px; }
+.sstage .stats { margin-bottom: 6px; } .sstage .stat { padding: 4px; } .sstage .stat img { height: 28px; }
+.sstage .f-sec h5 { margin-top: 8px; }
