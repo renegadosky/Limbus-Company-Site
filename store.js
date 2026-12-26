@@ -140,6 +140,7 @@ window.LC = window.LC || {};
     if (i.active === undefined) i.active = true; if (i.secret === undefined) i.secret = false; i.order = +i.order || 0;
     i.icon = i.icon || ''; i.info = i.info || ''; i.art = Object.assign({ x: 50, y: 50, s: 100 }, i.art || {});
     i.sins = i.sins || []; i.attrs = i.attrs || []; i.resist = i.resist || []; i.effects = i.effects || [];
+    i.hp = i.hp || ''; i.speed = i.speed || ''; i.def = i.def || '';
     i.skills = i.skills || []; i.passives = i.passives || []; i.extra = i.extra || []; return i;
   };
   LC.normalize = c => {
@@ -178,7 +179,8 @@ window.LC = window.LC || {};
   LC.item = id => LC.S.camp.items.find(i => i.id === id);
   LC.sinner = id => LC.S.camp.sinners.find(i => i.id === id);
   LC.player = () => LC.S.camp.players.find(p => p.id === LC.S.st.playerId);
-  LC.owns = id => (LC.S.st.inv[id] || 0) > 0 || (!!LC.S.st.playerId && (LC.item(id) || {}).owner === LC.S.st.playerId);
+  /* só tem quem conseguiu (extração, dispensa, recompensa). 'owner' apenas define quem PODE conseguir */
+  LC.owns = id => (LC.S.st.inv[id] || 0) > 0;
   LC.RAR = { 1: { l: '0', c: '#d9bb86', n: 'Comum', img: 'assets/ui/rar-1.webp' }, 2: { l: '00', c: '#e8402f', n: 'Raro', img: 'assets/ui/rar-2.webp' }, 3: { l: '000', c: '#ffd426', n: 'Épico', img: 'assets/ui/rar-3.webp' } };
   LC.rarImg = (r, c = 'rarimg') => `<img class="${c}" src="${(LC.RAR[r] || LC.RAR[1]).img}" alt="${(LC.RAR[r] || LC.RAR[1]).l}">`;
   LC.SINS = [['wrath', 'Ira'], ['lust', 'Luxúria'], ['sloth', 'Preguiça'], ['gluttony', 'Gula'], ['gloom', 'Melancolia'], ['pride', 'Orgulho'], ['envy', 'Inveja']];
