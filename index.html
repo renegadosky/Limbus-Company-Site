@@ -821,6 +821,12 @@ body.panel-open #viewport { right: 560px; }
 .up-sk p { margin: 2px 0; }
 .up-f { display: flex; justify-content: center; gap: 16px; margin-top: 14px; } .up-btn { min-width: 260px; padding: 8px 20px; border: 2px solid #000; border-radius: 6px; background: #3a2a18; color: #fff; font: normal 24px var(--fh); cursor: pointer; } .up-btn.go { background: var(--accent, #b01212); } .up-btn:disabled { filter: grayscale(.9) brightness(.6); cursor: default; }
 
+/* linha de efeito: [Quando] ação efeito alvo */
+.ef-l { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; font-size: 20px; }
+.ef-c { background: #c9a15a; color: #1a1009; border-radius: 12px; padding: 0 8px; font-size: 16px; }
+.ef-on { color: #f2c14e; } .ef-x { color: #cdb184; }
+.ef-pre { margin-top: 6px; padding: 8px 10px; background: #0d0805; border: 1px dashed #5b4630; border-radius: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+
 </style>
 </head>
 <body>
@@ -1945,7 +1951,21 @@ window.LC = window.LC || {};
   LC.EFF_KINDS = [['buff', 'Benéfico'], ['debuff', 'Prejudicial'], ['neutral', 'Neutro']];
   const effOf = id => (LC.S.camp.effects || []).find(x => x.id === id);
   const effChip = (id, extra = '', fallback = '') => { const e = effOf(id); if (!e) return fallback ? `<span class="eff neutral">${esc(fallback)}${extra}</span>` : ''; return `<span class="eff ${esc(e.kind || 'neutral')}" title="${esc(e.desc || e.name)}">${e.icon ? `<img src="${LC.url(e.icon)}" alt="">` : '<i></i>'}<b>${esc(e.name)}</b>${extra}</span>`; };
-  const effList = l => (l || []).map(x => effChip(x.eff, [x.val ? ` <em>${esc(x.val)}</em>` : '', x.turns ? ` <small>${esc(x.turns)}t</small>` : ''].join(''), x.text || '')).filter(Boolean).join('') + (l || []).filter(x => !x.eff && x.text && false).join('');
+  /* efeito aplicado: quando ativa ▸ moeda ▸ ação ▸ potência/contagem ▸ em quem (os campos novos são opcionais) */
+  LC.EFF_ON = ['Ao usar', 'Início do combate', 'Ao acertar', 'Cara ao acertar', 'Coroa ao acertar', 'Ao vencer o confronto', 'Ao perder o confronto', 'Depois do ataque', 'Ao matar', 'Ao receber dano', 'Início do turno', 'Fim do turno'];
+  LC.EFF_ACT = ['Aplica', 'Ganha', 'Perde', 'Consome', 'Aumenta', 'Reduz', 'Cura', 'Causa'];
+  LC.EFF_WHO = ['no alvo', 'em si', 'em 1 aliado', 'nos aliados', 'nos inimigos', 'em todos'];
+  LC.EFF_STD = [['burn', 'Queimadura', 'debuff'], ['bleed', 'Sangramento', 'debuff'], ['tremor', 'Tremor', 'debuff'], ['rupture', 'Ruptura', 'debuff'], ['sinking', 'Naufrágio', 'debuff'], ['poise', 'Fôlego', 'buff'], ['charge', 'Carga', 'buff'],
+    ['atkup', 'Poder de Ataque +', 'buff'], ['atkdown', 'Poder de Ataque −', 'debuff'], ['defup', 'Poder de Defesa +', 'buff'], ['defdown', 'Poder de Defesa −', 'debuff'], ['haste', 'Pressa', 'buff'], ['bind', 'Lentidão', 'debuff'], ['protect', 'Proteção', 'buff'], ['fragile', 'Fragilidade', 'debuff'], ['paralyze', 'Paralisia', 'debuff']];
+  const effLine = x => {
+    const has = v => v !== undefined && v !== null && v !== '';
+    const num = [has(x.val) ? ` <em>${esc(x.val)}</em>` : '', has(x.count) ? ` <small>×${esc(x.count)}</small>` : '', has(x.turns) ? ` <small>${esc(x.turns)}t</small>` : ''].join('');
+    const chip = effChip(x.eff, num, ''), extra = x.text || '';
+    if (!(x.on || x.act || x.who || x.coinN)) return chip ? chip + (extra ? ` <span class="ef-x">${esc(extra)}</span>` : '') : extra ? `<span class="eff neutral">${esc(extra)}</span>` : '';
+    return `<div class="ef-l">${x.coinN ? `<b class="ef-c">${esc(x.coinN)}</b>` : ''}${x.on ? `<b class="ef-on">[${esc(x.on)}]</b>` : ''}${x.act ? `<span>${esc(x.act)}</span>` : ''}${chip || num}${x.who ? `<span>${esc(x.who)}</span>` : ''}${extra ? `<span class="ef-x">${esc(extra)}</span>` : ''}</div>`;
+  };
+  LC.effLine = effLine;
+  const effList = l => (l || []).map(effLine).filter(Boolean).join('');
 
   /* itens secretos que o jogador ainda não tem aparecem como ??? */
   const view = it => LC.S.mode === 'player' && it.secret && !LC.owns(it.id) ? { ...it, name: '???', img: '', icon: '' } : it;
@@ -2640,10 +2660,33 @@ window.LC = window.LC || {};
     };
     draw(); return box;
   };
-  /* efeitos aplicados: [{eff, val, turns, text}] */
+  /* lista de efeitos: os da campanha + os prontos (ao escolher um pronto, ele entra na aba Efeitos) */
+  const effSelect = (value, first, onPick) => {
+    const mine = LC.S.camp.effects, std = LC.EFF_STD.filter(([k]) => !mine.some(x => x.id === 'std-' + k));
+    const sel = h('select', {}, h('option', { value: '' }, first),
+      mine.length ? h('optgroup', { label: 'Da campanha' }, mine.map(x => h('option', { value: x.id, selected: x.id === value }, x.name))) : '',
+      std.length ? h('optgroup', { label: 'Prontos' }, std.map(([k, n]) => h('option', { value: 'std-' + k, selected: 'std-' + k === value }, n))) : '');
+    sel.onchange = () => {
+      const id = sel.value, p = LC.EFF_STD.find(([k]) => 'std-' + k === id);
+      if (p && !mine.some(x => x.id === id)) mine.push({ id, name: p[1], icon: '', kind: p[2], duration: '', max: '', cond: '', desc: '' });
+      onPick(id, sel);
+    };
+    return sel;
+  };
+  /* efeitos aplicados: [{eff, val, turns, text, on, coinN, act, who, count}] */
   const effRows = arr => sub(arr, {
-    add: 'Efeito', make: () => ({ eff: '', val: '', turns: '', text: '' }), label: e => (LC.S.camp.effects.find(x => x.id === e.eff) || {}).name || 'Efeito',
-    row: e => [F.select(e, 'eff', 'Efeito', [['', '— escolha —'], ...LC.S.camp.effects.map(x => [x.id, x.name])]), h('div', { class: 'grid3' }, F.text(e, 'val', 'Valor/potência'), F.text(e, 'turns', 'Turnos'), F.text(e, 'text', 'Texto extra'))]
+    add: 'Efeito', make: () => ({ eff: '', val: '', turns: '', text: '', on: '', coinN: '', act: 'Aplica', who: 'no alvo', count: '' }), label: e => (LC.S.camp.effects.find(x => x.id === e.eff) || {}).name || 'Efeito',
+    row: e => {
+      const pre = h('div', { class: 'ef-pre' }), draw = () => { pre.innerHTML = LC.effLine(e) || '<span class="ef-x">Preencha para ver como o jogador lê.</span>'; };
+      const opts = (l, first) => [['', first], ...l.map(x => [x, x])];
+      const box = h('div', {},
+        h('div', { class: 'grid2' }, F.select(e, 'on', 'Quando ativa', opts(LC.EFF_ON, '— sempre —')), F.select(e, 'coinN', 'Em qual moeda', opts(['Moeda 1', 'Moeda 2', 'Moeda 3', 'Moeda 4', 'Moeda 5'], '— a habilidade toda —'))),
+        h('div', { class: 'grid3' }, F.select(e, 'act', 'O que faz', opts(LC.EFF_ACT, '—')), wrap('Efeito', effSelect(e.eff, '— escolha —', (id, el) => { e.eff = id; draw(); touch(el); })), F.select(e, 'who', 'Em quem', opts(LC.EFF_WHO, '—'))),
+        h('div', { class: 'grid4' }, F.text(e, 'val', 'Potência'), F.text(e, 'count', 'Contagem'), F.text(e, 'turns', 'Turnos'), F.text(e, 'text', 'Texto extra')),
+        pre);
+      box.addEventListener('input', draw); box.addEventListener('change', draw); draw();
+      return [box];
+    }
   });
   /* escolher efeitos (chips) */
   const effChips = arr => {
@@ -2651,9 +2694,7 @@ window.LC = window.LC || {};
     const draw = () => {
       box.innerHTML = '';
       arr.forEach((id, i) => { const e = LC.S.camp.effects.find(x => x.id === id); box.append(h('span', { class: 'chip' }, e ? e.name : '(removido)', h('b', { onclick: () => { arr.splice(i, 1); draw(); touch(); } }, '✕'))); });
-      const free = LC.S.camp.effects.filter(x => !arr.includes(x.id));
-      const sel = h('select', {}, h('option', { value: '' }, LC.S.camp.effects.length ? '+ efeito...' : 'crie efeitos na aba Efeitos'), free.map(x => h('option', { value: x.id }, x.name)));
-      sel.onchange = () => { if (sel.value) { arr.push(sel.value); draw(); touch(); } }; box.append(sel);
+      box.append(effSelect('', '+ efeito...', id => { if (id && !arr.includes(id)) arr.push(id); draw(); touch(); }));
     };
     draw(); return box;
   };
@@ -3034,6 +3075,6 @@ window.LC = window.LC || {};
 
 </script>
 <button id="mute" type="button" aria-label="Som" title="Ligar/desligar o som">🔊</button>
-<div id="ver">versão 2026-12-27 j (arquivo único)</div>
+<div id="ver">versão 2026-12-27 k (arquivo único)</div>
 </body>
 </html>
