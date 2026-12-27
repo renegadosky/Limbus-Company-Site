@@ -540,7 +540,7 @@ body.panel-open #viewport { right: 560px; }
 /* =====================================================================
    V3 — arte com enquadramento, TV por jogador, pecadores, acervo, ficha
    ===================================================================== */
-.art { position: absolute; inset: 0; overflow: hidden; }
+.art { position: absolute; inset: 0; overflow: hidden; container-type: size; }
 .art img { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;
   transform: translate(-50%, -50%) translate(calc((var(--ax,50) - 50) * 1%), calc((var(--ay,50) - 50) * 1%)) scale(var(--as,1)); transform-origin: 50% 50%; user-select: none; pointer-events: none; }
 .tv-art { z-index: 0; }
@@ -785,6 +785,11 @@ body.panel-open #viewport { right: 560px; }
 .idstrip { margin-bottom: 10px; } .idc { width: 88px; height: 112px; } .idc b { font-size: 13px; } .idc .rarimg { height: 18px; }
 .sstage .stats { margin-bottom: 6px; } .sstage .stat { padding: 4px; } .sstage .stat img { height: 28px; }
 .sstage .f-sec h5 { margin-top: 8px; }
+
+/* sem corte: a mídia fica com a própria proporção e cobre o quadro; o que sobra aparece ao arrastar */
+.art img, .car-s video { transform: translate(-50%, -50%) translate(calc((var(--ax,50) - 50) * 1cqw), calc((var(--ay,50) - 50) * 1cqh)) scale(var(--as,1)); }
+.car-s { container-type: size; }
+.art img.fit, .car-s video.fit { width: max(100cqw, calc(100cqh * var(--r))); height: max(100cqh, calc(100cqw / var(--r))); max-width: none; max-height: none; }
 
 </style>
 </head>
@@ -1607,7 +1612,18 @@ window.LC = window.LC || {};
   const CURICON = { lunacy: 'rose', tickets: 'ticket', res2: 'module', enk: 'module', shard: 'module' };
   const ico = k => { const cc = (LC.S.camp.currencies || []).find(x => x.id === k); const u = cc ? cc.icon : (LC.S.camp.icons || {})[k]; return `<i class="ci c-${esc(k)}">${u ? `<img src="${LC.url(u)}" alt="">` : LC.icons[CURICON[k] || 'ticket']}</i>`; };
   /* imagem enquadrada pelo mestre: posição (x,y em %) e escala (s em %) */
-  LC.artImg = (src, a, cls = '') => { a = a || {}; return `<div class="art ${cls}"><img src="${LC.url(src)}" alt="" draggable="false" style="--ax:${Number.isFinite(+a.x) && a.x !== '' && a.x != null ? +a.x : 50};--ay:${Number.isFinite(+a.y) && a.y !== '' && a.y != null ? +a.y : 50};--as:${(+a.s || 100) / 100}"></div>`; };
+  /* a imagem cobre o quadro SEM ser cortada: o que sobra continua lá para arrastar ou diminuir o zoom */
+  const RATIO = new Map();
+  const fitMedia = m => {
+    const art = m.tagName === 'IMG' && m.parentElement && m.parentElement.classList.contains('art');
+    const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight;
+    if (!(art || (m.tagName === 'VIDEO' && m.closest('.car-s'))) || !w || !h) return;
+    if (art) RATIO.set(m.getAttribute('src'), w / h);
+    m.style.setProperty('--r', w / h); m.classList.add('fit');
+  };
+  document.addEventListener('load', e => fitMedia(e.target), true);
+  document.addEventListener('loadedmetadata', e => fitMedia(e.target), true);
+  LC.artImg = (src, a, cls = '') => { a = a || {}; const u = LC.url(src), r = RATIO.get(u); return `<div class="art ${cls}"><img ${r ? 'class="fit" ' : ''}src="${u}" alt="" draggable="false" style="--ax:${Number.isFinite(+a.x) && a.x !== '' && a.x != null ? +a.x : 50};--ay:${Number.isFinite(+a.y) && a.y !== '' && a.y != null ? +a.y : 50};--as:${(+a.s || 100) / 100}${r ? ';--r:' + r : ''}"></div>`; };
   const uic = (k, fallback) => { const u = (LC.S.camp.icons || {})[k]; return u ? `<img class="uic" src="${LC.url(u)}" alt="">` : fallback; };
 
   /* ---------- Carrossel de imagens e vídeos (cada item pode abrir uma página ao clicar) ---------- */
@@ -2322,10 +2338,10 @@ window.LC = window.LC || {};
   F.frame = (o, imgKey, artKey, label, ratio = 1.88) => {
     o[artKey] = Object.assign({ x: 50, y: 50, s: 100 }, o[artKey] || {}); const a = o[artKey];
     const box = h('div', { class: 'frame', style: { aspectRatio: String(ratio) } });
-    const zr = h('input', { type: 'range', min: 30, max: 400, step: 5, value: a.s });
+    const zr = h('input', { type: 'range', min: 10, max: 400, step: 5, value: a.s });
     const zt = h('b', {}, a.s + '%');
     const draw = () => {
-      box.innerHTML = o[imgKey] ? LC.artImg(o[imgKey], a) : '<em>Envie a imagem acima para ajustar</em>'; box.classList.toggle('empty', !o[imgKey]);
+      if (box._src !== o[imgKey] || !box.firstChild) { box._src = o[imgKey]; box.innerHTML = o[imgKey] ? LC.artImg(o[imgKey], a) : '<em>Envie a imagem acima para ajustar</em>'; } box.classList.toggle('empty', !o[imgKey]);
       const im = $('img', box); if (im) { im.style.setProperty('--ax', a.x); im.style.setProperty('--ay', a.y); im.style.setProperty('--as', a.s / 100); }
       zr.value = a.s; zt.textContent = Math.round(a.s) + '%';
     };
@@ -2333,15 +2349,20 @@ window.LC = window.LC || {};
     box.addEventListener('pointerdown', e => { if (!o[imgKey]) return; drag = { x: e.clientX, y: e.clientY, ax: a.x, ay: a.y }; box.setPointerCapture(e.pointerId); box.classList.add('drag'); });
     box.addEventListener('pointermove', e => {
       if (!drag) return; const r = box.getBoundingClientRect();
-      a.x = Math.max(-100, Math.min(200, drag.ax + (e.clientX - drag.x) / r.width * 100)); a.y = Math.max(-100, Math.min(200, drag.ay + (e.clientY - drag.y) / r.height * 100)); draw();
+      a.x = Math.max(-400, Math.min(500, drag.ax + (e.clientX - drag.x) / r.width * 100)); a.y = Math.max(-400, Math.min(500, drag.ay + (e.clientY - drag.y) / r.height * 100)); draw();
     });
     const end = () => { if (!drag) return; drag = null; box.classList.remove('drag'); a.x = Math.round(a.x * 10) / 10; a.y = Math.round(a.y * 10) / 10; touch(box); };
     box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
-    box.addEventListener('wheel', e => { if (!o[imgKey]) return; e.preventDefault(); a.s = Math.max(30, Math.min(400, a.s - Math.sign(e.deltaY) * 10)); draw(); clearTimeout(box._w); box._w = setTimeout(() => touch(box), 250); }, { passive: false });
+    box.addEventListener('wheel', e => { if (!o[imgKey]) return; e.preventDefault(); a.s = Math.max(10, Math.min(400, a.s - Math.sign(e.deltaY) * 10)); draw(); clearTimeout(box._w); box._w = setTimeout(() => touch(box), 250); }, { passive: false });
     zr.oninput = () => { a.s = +zr.value; draw(); }; zr.onchange = () => touch(zr);
     const reset = h('button', { type: 'button', class: 'mb ghost', onclick: () => { a.x = 50; a.y = 50; a.s = 100; draw(); touch(box); } }, 'Centralizar');
+    const whole = h('button', { type: 'button', class: 'mb ghost', onclick: () => {
+      const im = $('img', box); if (!im || !im.naturalWidth || !box.clientHeight) return;
+      const r = im.naturalWidth / im.naturalHeight, R = box.clientWidth / box.clientHeight;
+      a.x = 50; a.y = 50; a.s = Math.max(10, Math.floor(Math.min(r / R, R / r) * 100)); draw(); touch(box);
+    } }, 'Imagem inteira');
     draw();
-    return wrap(label + ' — arraste a imagem, use a barra ou a rodinha do mouse para zoom', h('div', { class: 'frm' }, box, h('div', { class: 'frm-z' }, h('span', {}, 'Zoom'), zr, zt, reset)), 'frmw');
+    return wrap(label + ' — arraste a imagem, use a barra ou a rodinha do mouse para zoom', h('div', { class: 'frm' }, box, h('div', { class: 'frm-z' }, h('span', {}, 'Zoom'), zr, zt, whole, reset)), 'frmw');
   };
 
   /* Carrossel: várias imagens e vídeos (com ou sem som); cada item pode abrir uma página ao clicar */
@@ -2576,7 +2597,7 @@ window.LC = window.LC || {};
       return [note('Cada banner tem seu próprio conjunto de itens e chances. O peso é relativo: o % mostrado é o peso dividido pela soma.'),
       list(c.banners, {
         title: b => b.name, addLabel: 'Novo banner de extração', make: () => ({ id: LC.uid('b'), name: 'Novo banner', sub: '', img: '', currency: 'lunacy', cost1: 130, cost10: 1300, pityN: 0, pityMin: 3, guarantee10: 2, pool: [], preset: { 3: 2, 2: 13, 1: 85, m: 1 } }),
-        body: b => [F.text(b, 'name', 'Nome'), F.text(b, 'sub', 'Subtítulo'), F.img(b, 'thumb', 'Banner da lateral (miniatura da lista à esquerda)', 'card'), F.frame(b, 'thumb', 'thumbArt', 'Enquadramento da miniatura', 1.6), note('Quadrado grande da Extração: coloque várias imagens e vídeos; eles passam sozinhos em carrossel.'), F.media(b, 'media', 'Imagens e vídeos do quadrado grande', GO()), F.img(b, 'img', 'Imagem fixa (usada se o carrossel estiver vazio)', 'banner'), F.frame(b, 'img', 'art', 'Enquadramento da imagem fixa', 1.84),
+        body: b => [F.text(b, 'name', 'Nome'), F.text(b, 'sub', 'Subtítulo'), F.img(b, 'thumb', 'Banner da lateral (miniatura da lista à esquerda)', 'card'), F.frame(b, 'thumb', 'thumbArt', 'Enquadramento da miniatura', 3.6), note('Quadrado grande da Extração: coloque várias imagens e vídeos; eles passam sozinhos em carrossel.'), F.media(b, 'media', 'Imagens e vídeos do quadrado grande', GO()), F.img(b, 'img', 'Imagem fixa (usada se o carrossel estiver vazio)', 'banner'), F.frame(b, 'img', 'art', 'Enquadramento da imagem fixa', 1.84),
         h('div', { class: 'grid3' }, F.select(b, 'currency', 'Paga com', CURS()), F.num(b, 'cost1', 'Custo x1'), F.num(b, 'cost10', 'Custo x10')),
         h('div', { class: 'grid3' }, F.num(b, 'pityN', 'Garantia a cada N (0 = sem)'), F.select(b, 'pityMin', 'Garante raridade', [[2, '00 ou mais'], [3, '000']]), F.select(b, 'guarantee10', 'x10 garante ao menos', [[0, 'nada'], [2, '00 ou mais'], [3, '000']])),
         poolEditor(b)]
@@ -2609,7 +2630,7 @@ window.LC = window.LC || {};
       list(c.modes, {
         title: x => x.name || 'Modo', addLabel: 'Novo modo', make: () => ({ id: LC.uid('mo'), name: 'Novo modo', sub: '', title: '', visible: true, thumb: '', thumbArt: { x: 50, y: 50, s: 100 }, bg: '', bgArt: { x: 50, y: 50, s: 100 }, markers: [] }),
         body: x => [F.text(x, 'name', 'Nome do modo (lista da esquerda)'), F.text(x, 'sub', 'Subtítulo'), F.text(x, 'title', 'Título grande no mapa (vazio = nome)'), F.check(x, 'visible', 'Visível para os jogadores'),
-          F.img(x, 'thumb', 'Miniatura na lista', 'card'), F.frame(x, 'thumb', 'thumbArt', 'Enquadramento da miniatura', 1.6),
+          F.img(x, 'thumb', 'Miniatura na lista', 'card'), F.frame(x, 'thumb', 'thumbArt', 'Enquadramento da miniatura', 3.6),
           F.img(x, 'bg', 'Imagem do mapa (fundo)', 'banner'), F.frame(x, 'bg', 'bgArt', 'Enquadramento do mapa', 1.6), mapEd(x),
           sec('Marcadores (em ordem: o jogador só vê o primeiro em aberto)', sub(x.markers, {
             add: 'Novo marcador', make: () => ({ id: LC.uid('k'), name: 'Novo marcador', x: 50, y: 50, icon: '', iconArt: { x: 50, y: 50, s: 100 }, desc: '', done: false, cur: 0, phases: [], reward: { items: [] } }),
@@ -2747,6 +2768,6 @@ window.LC = window.LC || {};
 
 </script>
 <button id="mute" type="button" aria-label="Som" title="Ligar/desligar o som">🔊</button>
-<div id="ver">versão 2026-12-26 h (arquivo único)</div>
+<div id="ver">versão 2026-12-27 i (arquivo único)</div>
 </body>
 </html>
