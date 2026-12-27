@@ -791,6 +791,36 @@ body.panel-open #viewport { right: 560px; }
 .car-s { container-type: size; }
 .art img.fit, .car-s video.fit { width: max(100cqw, calc(100cqh * var(--r))); height: max(100cqh, calc(100cqw / var(--r))); max-width: none; max-height: none; }
 
+/* nível, XP e enlace */
+.pg { background: rgba(0,0,0,.4); border: 2px solid #5b3a19; border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; }
+.pg-row { display: flex; align-items: center; gap: 10px; }
+.pg-lv { display: flex; flex-direction: column; align-items: center; width: 120px; flex: none; } .pg-lv small { font-size: 13px; color: #b79a68; } .pg-lv b { font: normal 34px/1 var(--fh); color: #fff; }
+.pg-xp { flex: 1; min-width: 0; } .pg-xp small { font-size: 16px; color: #e9d3a3; }
+.xpbar { height: 10px; background: #1a100a; border: 1px solid #5b3a19; border-radius: 5px; overflow: hidden; margin-bottom: 4px; } .xpbar i { display: block; height: 100%; background: #ff9a2e; }
+.pg-tiers { display: flex; gap: 4px; width: 120px; flex: none; justify-content: center; } .pg-tiers span { opacity: .25; filter: grayscale(1); } .pg-tiers span.on { opacity: 1; filter: none; } .pg-tiers img { height: 34px; }
+.pg-btn { flex: none; min-width: 130px; padding: 4px 10px; background: var(--accent, #b01212); border: 2px solid #000; border-radius: 6px; color: #fff; cursor: pointer; } .pg-btn b { display: block; font: normal 20px var(--fh); } .pg-btn small { font-size: 13px; } .pg-btn.dis { filter: grayscale(.9) brightness(.7); }
+.sk-t { font-style: normal; font-size: 14px; border: 1px solid #ff9a2e; color: #ff9a2e; border-radius: 3px; padding: 0 6px; }
+.pg-eq { align-self: stretch; padding: 6px; border: 2px solid #ff9a2e; border-radius: 6px; background: #1a100a; color: #ffd9a8; font: normal 20px var(--fh); cursor: pointer; } .pg-eq.on { background: #2e6b2a; border-color: #8fe38a; color: #fff; }
+.idc em { position: absolute; top: 3px; right: 3px; z-index: 2; font-style: normal; font-size: 10px; background: #2e6b2a; color: #fff; border-radius: 3px; padding: 0 3px; }
+.lvr { display: flex; gap: 10px; padding: 3px 8px; font-size: 19px; color: #8d7656; border-left: 4px solid #3a2a18; margin-bottom: 4px; } .lvr b { flex: none; width: 58px; } .lvr.on { color: #f2dcae; border-left-color: #ff9a2e; }
+
+/* nível/enlace no painel do ID e janelas de melhoria */
+.pg-row { flex-wrap: nowrap; } .pg-lv { width: 62px; } .pg-xp small { font-size: 14px; } .pg-btn { min-width: 0; padding: 6px 10px; } .pg-btn b { font-size: 18px; white-space: nowrap; } .pg-tier img { height: 34px; display: block; }
+.up-modal .modal-box { width: 1000px; } .up-tt img { height: 36px; vertical-align: middle; } .up-tt i { font-style: normal; margin: 0 8px; }
+.up { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
+.up-l, .up-r { background: rgba(0,0,0,.45); border: 2px solid #5b3a19; border-radius: 8px; padding: 10px 14px; height: 430px; overflow-y: auto; color: var(--cream); }
+.up h5 { font: normal 20px var(--fh); letter-spacing: .1em; color: var(--gold); border-bottom: 2px solid rgba(201,161,90,.35); margin: 4px 0 8px; }
+.up-lv { display: flex; align-items: baseline; gap: 14px; font: normal 46px var(--fh); color: #fff; } .up-lv i { font-style: normal; font-size: 28px; color: #9c8460; } .up-lv b { color: #ffc63a; }
+.up-st { display: flex; align-items: center; gap: 10px; font-size: 21px; padding: 3px 0; } .up-st img { height: 26px; } .up-st span { flex: 1; } .up-st i { font-style: normal; color: #9c8460; } .up-st b { min-width: 46px; text-align: center; color: #fff; } .up-st.up b:last-child { color: #ffc63a; }
+.up-got { margin-top: 6px; font-size: 19px; color: #8fe38a; }
+.up-it { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #3a2a18; } .up-it .ci { width: 76px; height: 54px; flex: none; } .up-it .ci img { width: 100%; height: 100%; object-fit: contain; }
+.up-n { flex: 1; min-width: 0; } .up-n b { display: block; font-size: 20px; color: #fff; } .up-n small { font-size: 16px; color: #b79a68; }
+.up-q { display: flex; align-items: center; gap: 4px; } .up-q button { width: 34px; height: 34px; border: 2px solid #000; border-radius: 4px; background: #5b3a19; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; } .up-q button:disabled { opacity: .3; cursor: default; } .up-q em { font-style: normal; min-width: 46px; text-align: center; font: normal 26px var(--fh); color: #fff; }
+.up-cost { font: normal 30px var(--fh); color: #8fe38a; } .up-cost.poor { color: #ff6a55; }
+.up-sk { border-left: 5px solid #ff9a2e; padding: 4px 10px; margin-bottom: 10px; background: #1a1009; } .up-sk small { font-size: 14px; color: #b79a68; } .up-sk b { display: block; font: normal 24px var(--fh); color: #fff; } .up-sk span, .up-sk p { font-size: 18px; }
+.up-sk p { margin: 2px 0; }
+.up-f { display: flex; justify-content: center; gap: 16px; margin-top: 14px; } .up-btn { min-width: 260px; padding: 8px 20px; border: 2px solid #000; border-radius: 6px; background: #3a2a18; color: #fff; font: normal 24px var(--fh); cursor: pointer; } .up-btn.go { background: var(--accent, #b01212); } .up-btn:disabled { filter: grayscale(.9) brightness(.6); cursor: default; }
+
 </style>
 </head>
 <body>
@@ -934,6 +964,7 @@ window.LC = window.LC || {};
       labels: { window: 'Janela', sinners: 'Pecadores', drive: 'Drive', extract: 'Extração', dispense: 'Dispensa', news: 'Notícias', mail: 'Caixa de entrada', settings: 'Config', tickets: 'Caixa', res2: 'Módulo', enk: 'Enkephalin', lunacy: 'Lunacy', shard: 'Shards', level: 'LV' },
       icons: { lunacy: LC_ASSETS['icon-lunacy'], tickets: LC_ASSETS['enk-box'], res2: LC_ASSETS['enk-module'], enk: LC_ASSETS['enk-bar'], shard: '', news: '', mail: '', settings: '', window: '', sinners: '', drive: '', extract: '', dispense: LC_ASSETS['shop'] },
       enkMax: 150,
+      prog: { maxLevel: 50, xpPerLevel: 100, x1: 50, x2: 200, x3: 1000, x4: 3000, resCur: 'thread', c2: 20, c3: 40, c4: 60, r2: 10, r3: 20, r4: 30 },
       start: { lunacy: 0, tickets: 0, res2: 0, enk: 0, shard: 0 },
       shards: { 1: 10, 2: 30, 3: 100 },
       home: {
@@ -957,13 +988,18 @@ window.LC = window.LC || {};
     if (i.active === undefined) i.active = true; if (i.secret === undefined) i.secret = false; i.order = +i.order || 0;
     i.icon = i.icon || ''; i.info = i.info || ''; i.art = Object.assign({ x: 50, y: 50, s: 100 }, i.art || {});
     i.sins = i.sins || []; i.attrs = i.attrs || []; i.resist = i.resist || []; i.effects = i.effects || [];
+    i.tier = Math.min(4, Math.max(1, +i.tier || 1)); i.starter = !!i.starter; i.lvStart = Math.max(1, +i.lvStart || 1); i.levels = i.levels || [];
     i.hp = i.hp || ''; i.speed = i.speed || ''; i.def = i.def || '';
     i.skills = i.skills || []; i.passives = i.passives || []; i.extra = i.extra || []; return i;
   };
   LC.normalize = c => {
     const d = LC.newCampaign(c.name || 'CAMPANHA');
     const merge = (a, b) => { for (const k in b) if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) { a[k] = merge(a[k] || {}, b[k]); } else a[k] = b[k]; return a; };
-    const out = merge(d, c); out.id = c.id || d.id; for (const k in d.icons) if (!out.icons[k] && d.icons[k]) out.icons[k] = d.icons[k]; out.sinners.forEach(x => { x.hp = x.hp || 0; x.speed = x.speed || 0; x.def = x.def || 0; x.sanity = x.sanity || 0; }); return out;
+    const out = merge(d, c); out.id = c.id || d.id;
+    out.currencies = out.currencies || [];
+    const extras = [1, 2, 3, 4].map(n => ['xp' + n, 'Ticket de Treino ' + ['I', 'II', 'III', 'IV'][n - 1], 'Usado para subir o nível de um ID.', 'assets/ticket-' + n + '.webp']);
+    extras.push(['thread', 'Fio de Enlace', 'Usado, junto com shards, para enlaçar um ID.', '']);
+    for (const [id, name, desc, icon] of extras) if (!out.currencies.some(x => x.id === id)) out.currencies.push({ id, name, icon, desc, value: '', cat: '', rules: '', owner: '' }); for (const k in d.icons) if (!out.icons[k] && d.icons[k]) out.icons[k] = d.icons[k]; out.sinners.forEach(x => { x.hp = x.hp || 0; x.speed = x.speed || 0; x.def = x.def || 0; x.sanity = x.sanity || 0; }); return out;
     const art = o => { o.art = Object.assign({ x: 50, y: 50, s: 100 }, o.art || {}); };
     art(out.home); out.players.forEach(art); out.sinners.forEach(art);
     out.items.forEach(LC.normItem);
@@ -997,7 +1033,7 @@ window.LC = window.LC || {};
   LC.sinner = id => LC.S.camp.sinners.find(i => i.id === id);
   LC.player = () => LC.S.camp.players.find(p => p.id === LC.S.st.playerId);
   /* só tem quem conseguiu (extração, dispensa, recompensa). 'owner' apenas define quem PODE conseguir */
-  LC.owns = id => (LC.S.st.inv[id] || 0) > 0;
+  LC.owns = id => { const it = LC.item(id); return (LC.S.st.inv[id] || 0) > 0 || (!!it && LC.engine.isStarter(LC.S.camp, it, LC.S.st.playerId)); };
   LC.RAR = { 1: { l: '0', c: '#d9bb86', n: 'Comum', img: LC_ASSETS['rar-1'] }, 2: { l: '00', c: '#e8402f', n: 'Raro', img: LC_ASSETS['rar-2'] }, 3: { l: '000', c: '#ffd426', n: 'Épico', img: LC_ASSETS['rar-3'] } };
   LC.rarImg = (r, c = 'rarimg') => `<img class="${c}" src="${(LC.RAR[r] || LC.RAR[1]).img}" alt="${(LC.RAR[r] || LC.RAR[1]).l}">`;
   LC.SINS = [['wrath', 'Ira'], ['lust', 'Luxúria'], ['sloth', 'Preguiça'], ['gluttony', 'Gula'], ['gloom', 'Melancolia'], ['pride', 'Orgulho'], ['envy', 'Inveja']];
@@ -1068,16 +1104,92 @@ window.LC = window.LC || {};
     return { res, pity };
   };
 
+  /* ---------- ID inicial, repetido vira shard, nível / XP / enlace ---------- */
+  E.PROG = { maxLevel: 50, xpPerLevel: 100, x1: 50, x2: 200, x3: 1000, x4: 3000, resCur: 'thread', c2: 20, c3: 40, c4: 60, r2: 10, r3: 20, r4: 30 };
+  E.TICKETS = [1, 2, 3, 4];   /* tickets de treino I a IV: moedas xp1..xp4 */
+  E.cfg = camp => ({ ...E.PROG, ...(camp.prog || {}) });
+  E.isStarter = (camp, it, slot) => {
+    if (!slot || !it || !it.starter) return false; if (it.owner) return it.owner === slot; if (!it.sinner) return true;
+    const p = (camp.players || []).find(x => x.id === slot); return !!p && (p.sinners || []).includes(it.sinner);
+  };
+  E.has = (camp, st, it, slot) => ((st.inv || {})[it.id] || 0) > 0 || E.isStarter(camp, it, slot);
+  E.shardValue = (camp, r) => { const v = (camp.shards || {})[r]; return v !== undefined && v !== '' && +v >= 0 ? +v : ({ 3: 100, 2: 30 }[r] || 10); };
+  E.shardCur = (camp, player) => ((camp.currencies || []).find(x => player && x.owner === player) || {}).id || 'shard';
+  /* entrega um ID/EGO: cada um é único; se já tem, vira shard */
+  E.add = (camp, st, id, slot) => {
+    const it = (camp.items || []).find(x => x.id === id);
+    if ((st.inv[id] || 0) > 0 || (it && E.isStarter(camp, it, slot))) {
+      const v = E.shardValue(camp, (it || {}).rarity || 1), k = E.shardCur(camp, (it || {}).owner || slot);
+      st.wallet[k] = (st.wallet[k] || 0) + v; return { v, k };
+    }
+    st.inv[id] = 1; return null;
+  };
+  const clampT = v => Math.min(4, Math.max(1, Math.floor(+v) || 1));
+  E.progOf = (st, it) => { const s = ((st.prog || {})[it.id]) || {}; return { t: Math.max(clampT(it.tier), clampT(s.t)), lv: Math.max(1, +it.lvStart || 1, +s.lv || 1), xp: +s.xp || 0 }; };
+  /* soma XP e sobe os níveis que couberem */
+  E.addXp = (camp, p, xp) => {
+    const c = E.cfg(camp), max = Math.max(1, +c.maxLevel || 1), need = Math.max(1, +c.xpPerLevel || 1);
+    if (p.lv >= max) return p; p.xp += Math.max(0, +xp || 0);
+    while (p.lv < max && p.xp >= need) { p.xp -= need; p.lv++; }
+    if (p.lv >= max) p.xp = 0; return p;
+  };
+  /* ID equipado de um pecador: o escolhido; sem escolha, o inicial */
+  E.equipped = (camp, st, slot, sinner) => {
+    const ids = (camp.items || []).filter(i => i.sinner === sinner && i.type === 'ID');
+    const chosen = ids.find(i => i.id === (st.equip || {})[sinner] && E.has(camp, st, i, slot));
+    return (chosen || ids.filter(i => E.isStarter(camp, i, slot)).sort((a, b) => (a.order || 0) - (b.order || 0))[0] || null);
+  };
+  /* XP dado pelo mestre: vai para cada ID equipado do jogador */
+  E.giveXp = (camp, st, slot, xp) => {
+    E.norm(st, camp); const p = (camp.players || []).find(x => x.id === slot); let n = 0;
+    for (const s of (p ? p.sinners || [] : Object.keys(st.equip))) {
+      const it = E.equipped(camp, st, slot, s); if (!it) continue;
+      st.prog[it.id] = E.addXp(camp, E.progOf(st, it), xp); n++;
+    }
+    return n;
+  };
+  E.prog = (camp, st, { item, what, slot, use }) => {
+    E.norm(st, camp); const it = (camp.items || []).find(x => x.id === item);
+    if (!it) throw err('Item não encontrado.'); if (!E.has(camp, st, it, slot)) throw err('Você ainda não tem este ID.');
+    const c = E.cfg(camp), p = E.progOf(st, it);
+    if (what === 'equip') {
+      const me = (camp.players || []).find(x => x.id === slot);
+      if (it.type !== 'ID' || !it.sinner) throw err('Só dá para equipar um ID ligado a um pecador.');
+      if (me && !(me.sinners || []).includes(it.sinner)) throw err('Você não tem este pecador.');
+      st.equip[it.sinner] = it.id; return { state: st };
+    }
+    if (what === 'xp') {
+      if (it.type !== 'ID') throw err('Só IDs sobem de nível.'); if (p.lv >= (+c.maxLevel || 1)) throw err('Nível máximo.');
+      let total = 0, qtd = 0;
+      for (const n of E.TICKETS) {
+        const q = +((use || {})[n] || 0); if (!(q >= 0 && q <= 9999 && q === Math.floor(q))) throw err('Quantidade inválida.');
+        if (!q) continue; if ((st.wallet['xp' + n] || 0) < q) throw err('Tickets insuficientes.');
+        total += q * (+c['x' + n] || 0); qtd += q;
+      }
+      if (!qtd) throw err('Escolha ao menos um ticket.');
+      for (const n of E.TICKETS) { const q = +((use || {})[n] || 0); if (q) st.wallet['xp' + n] -= q; }
+      E.addXp(camp, p, total);
+    } else if (what === 'tier') {
+      if (p.t >= 4) throw err('Enlace máximo.');
+      const cost = Math.max(0, +c['c' + (p.t + 1)] || 0), cur = E.shardCur(camp, it.owner || slot);
+      const rcost = Math.max(0, +c['r' + (p.t + 1)] || 0), rcur = c.resCur || 'thread';
+      if ((st.wallet[cur] || 0) < cost) throw err(`${curName(camp, cur)} insuficiente.`);
+      if ((st.wallet[rcur] || 0) < rcost) throw err(`${curName(camp, rcur)} insuficiente.`);
+      st.wallet[cur] = (st.wallet[cur] || 0) - cost; st.wallet[rcur] = (st.wallet[rcur] || 0) - rcost; p.t++;
+    } else throw err('Ação desconhecida.');
+    st.prog[it.id] = p; return { state: st };
+  };
+
   E.norm = (st, camp) => {
     st = st || {};
     st.wallet = st.wallet || { ...(camp.start || {}) }; st.inv = st.inv || {}; st.read = st.read || {}; st.claimed = st.claimed || {};
-    st.bought = st.bought || {}; st.pity = st.pity || {}; st.codes = st.codes || {}; st.hist = st.hist || [];
+    st.prog = st.prog || {}; st.equip = st.equip || {}; st.bought = st.bought || {}; st.pity = st.pity || {}; st.codes = st.codes || {}; st.hist = st.hist || [];
     return st;
   };
-  E.give = (st, r, camp) => {
+  E.give = (st, r, camp, slot) => {
     r = r || {};
     for (const k of (camp ? curIds(camp) : Object.keys(r).filter(k => k !== 'items'))) if (+r[k]) st.wallet[k] = (st.wallet[k] || 0) + (+r[k]);
-    for (const id of r.items || []) st.inv[id] = (st.inv[id] || 0) + 1;
+    for (const id of r.items || []) E.add(camp || {}, st, id, slot);
     return st;
   };
   E.hasReward = m => !!m.reward && (Object.keys(m.reward).some(k => k !== 'items' && +m.reward[k]) || (m.reward.items || []).length > 0);
@@ -1093,30 +1205,30 @@ window.LC = window.LC || {};
     st.wallet[cur] -= cost;
     const { res, pity } = E.roll(rt, b, n, st.pity[b.id] || 0); st.pity[b.id] = pity;
     /* ID/EGO atribuída a OUTRO jogador não vai para ele nem para quem sorteou: vira shard de quem sorteou */
-    const sv = r => +((camp.shards || {})[r]) >= 0 && (camp.shards || {})[r] !== undefined && (camp.shards || {})[r] !== '' ? +(camp.shards || {})[r] : ({ 3: 100, 2: 30 }[r] || 10);
+    const sv = r => E.shardValue(camp, r);
     const shards = [], scur = [], peek = {};
     for (const it of res) {
       if (it.owner && it.owner !== slot) { const v = sv(it.rarity), sk = ((camp.currencies || []).find(x => x.owner === it.owner) || {}).id || 'shard'; st.wallet[sk] = (st.wallet[sk] || 0) + v; shards.push(v); scur.push(sk); peek[it.id] = { id: it.id, type: it.type, rarity: it.rarity, name: it.name, sin: it.sin, dmg: it.dmg, tier: it.tier, img: '' }; }
-      else { st.inv[it.id] = (st.inv[it.id] || 0) + 1; shards.push(0); scur.push(''); }
+      else { const d = E.add(camp, st, it.id, slot); shards.push(d ? d.v : 0); scur.push(d ? d.k : ''); }
     }
     st.hist.unshift({ t: Date.now(), b: b.name, ids: res.map(i => i.id) }); st.hist.length = Math.min(st.hist.length, 60);
     return { ids: res.map(i => i.id), shards, scur, peek, state: st };
   };
 
-  E.buy = (camp, st, { shopId }) => {
+  E.buy = (camp, st, { shopId, slot }) => {
     E.norm(st, camp);
     const s = (camp.shop || []).find(x => x.id === shopId); if (!s) throw err('Item não encontrado.');
     const cur = s.currency || 'lunacy', lim = +s.stock || 0, bought = st.bought[shopId] || 0;
     if (lim && bought >= lim) throw err('Esgotado.');
     if (!(+s.price >= 0)) throw err('Preço inválido.');
     if ((st.wallet[cur] || 0) < +s.price) throw err(`${curName(camp, cur)} insuficiente.`);
-    st.wallet[cur] -= +s.price; st.bought[shopId] = bought + 1; E.give(st, s.give || {}, camp);
+    st.wallet[cur] -= +s.price; st.bought[shopId] = bought + 1; E.give(st, s.give || {}, camp, slot);
     return { state: st };
   };
 
   E.claim = (camp, st, { ids, slot }) => {
     E.norm(st, camp); const got = [];
-    for (const m of E.mailsFor(camp, slot)) if ((ids || []).includes(m.id) && E.hasReward(m) && !st.claimed[m.id]) { st.claimed[m.id] = 1; E.give(st, m.reward, camp); got.push(m.id); }
+    for (const m of E.mailsFor(camp, slot)) if ((ids || []).includes(m.id) && E.hasReward(m) && !st.claimed[m.id]) { st.claimed[m.id] = 1; E.give(st, m.reward, camp, slot); got.push(m.id); }
     return { state: st, ids: got };
   };
 
@@ -1128,20 +1240,20 @@ window.LC = window.LC || {};
     }
     return { ...m, markers: out };
   });
-  E.marker = (camp, st, { mode, marker }) => {
+  E.marker = (camp, st, { mode, marker, slot }) => {
     E.norm(st, camp); st.mclaimed = st.mclaimed || {};
     const mo = (camp.modes || []).find(x => x.id === mode), mk = mo && (mo.markers || []).find(x => x.id === marker);
     if (!mk || !mk.done) throw err('Este marcador ainda não foi concluído.');
     if (!E.hasReward(mk)) throw err('Sem recompensa.'); if (st.mclaimed[mk.id]) throw err('Recompensa já recebida.');
-    st.mclaimed[mk.id] = 1; E.give(st, mk.reward, camp); return { state: st, reward: mk.reward };
+    st.mclaimed[mk.id] = 1; E.give(st, mk.reward, camp, slot); return { state: st, reward: mk.reward };
   };
 
-  E.redeem = (camp, st, { code }) => {
+  E.redeem = (camp, st, { code, slot }) => {
     E.norm(st, camp); code = String(code || '').trim().toUpperCase(); if (!code) throw err('Digite o código.');
     const cd = (camp.codes || []).find(x => String(x.code || '').toUpperCase() === code);
     if (!cd) throw err('Código inválido.');
     if (st.codes[code]) throw err('Código já usado.');
-    st.codes[code] = 1; E.give(st, cd.reward || {}, camp);
+    st.codes[code] = 1; E.give(st, cd.reward || {}, camp, slot);
     return { state: st, reward: cd.reward || {} };
   };
 
@@ -1156,7 +1268,7 @@ window.LC = window.LC || {};
     c.sinners = c.sinners.map(s => own.has(s.id) ? s : { id: s.id, name: '???', img: '', desc: '', hp: 0, speed: 0, def: 0, sanity: 0 });
     /* IDs/EGOs: 'owner' = atribuída pelo mestre a um personagem (só ele vê). Vazio = acervo geral.
        "Desativada" some para quem não tem; "secreta" vira "???" até o jogador obter */
-    const owned = new Set([...Object.keys(st.inv || {}).filter(k => st.inv[k] > 0), ...c.items.filter(i => slot && i.owner === slot).map(i => i.id)]);
+    const owned = new Set([...Object.keys(st.inv || {}).filter(k => st.inv[k] > 0), ...c.items.filter(i => E.isStarter(camp, i, slot)).map(i => i.id)]);
     c.items = c.items.filter(i => i.active !== false || owned.has(i.id)).map(i => (i.owner && i.owner !== slot && !owned.has(i.id)) ? { id: i.id, type: i.type, rarity: i.rarity, name: '???', secret: true, foreign: true, active: true, order: i.order, owner: '', sinner: '', sin: '', sins: [], dmg: '', tier: 0, img: '', desc: '', skills: [], passives: [], effects: [], resist: [], attrs: [], extra: [], info: '', icon: '' } : i).map(i => (i.secret && !i.foreign && !owned.has(i.id))
       ? { id: i.id, type: i.type, rarity: i.rarity, name: '???', secret: true, active: i.active, order: i.order, owner: '', sinner: '', sin: '', sins: [], dmg: '', tier: 0, img: '', desc: '', skills: [], passives: [], effects: [], resist: [], attrs: [], extra: [], info: '', icon: '' } : i);
     return c;
@@ -1284,6 +1396,16 @@ window.LC = window.LC || {};
       if (slot && Object.entries(all).some(([u, m]) => u !== uid && m.slot === slot)) fail('Esse personagem já está com outra conta.');
       all[uid].slot = slot || null; await kv.set('members:' + id, all);
     }),
+    giveXp: (id, xp) => lq(async () => {
+      const camps = await kv.get('camps', {}), all = await kv.get('members:' + id, {}), c = camps[id]; let n = 0;
+      for (const m of Object.values(all)) if (m.slot) n += E().giveXp(c.data, m.state, m.slot, xp);
+      c.updated = Date.now(); await kv.set('camps', camps); await kv.set('members:' + id, all); return n;
+    }),
+    giveAll: (id, cur, v) => lq(async () => {
+      const camps = await kv.get('camps', {}), all = await kv.get('members:' + id, {}), c = camps[id];
+      for (const m of Object.values(all)) { E().norm(m.state, c.data); m.state.wallet[cur] = (m.state.wallet[cur] || 0) + v; }
+      c.updated = Date.now(); await kv.set('camps', camps); await kv.set('members:' + id, all); return Object.keys(all).length;
+    }),
     async members(id) { const all = await kv.get('members:' + id, {}); return Object.entries(all).map(([uid, m]) => ({ uid, name: m.name, slot: m.slot, st: m.state })); },
     removeMember: (id, uid) => lq(async () => { const all = await kv.get('members:' + id, {}); delete all[uid]; await kv.set('members:' + id, all); }),
     newCode: id => lq(async () => { const camps = await kv.get('camps', {}); let code; do { code = mkCode(); } while (Object.values(camps).some(c => c.code === code)); camps[id].code = code; await kv.set('camps', camps); return code; })
@@ -1373,6 +1495,7 @@ window.LC = window.LC || {};
       if (kind === 'claim') return rpc('act_claim', { p_cid: id, p_ids: a.ids });
       if (kind === 'marker') return rpc('act_marker', { p_cid: id, p_mode: a.mode, p_marker: a.marker });
       if (kind === 'redeem') return rpc('act_redeem', { p_cid: id, p_code: a.code });
+      if (kind === 'prog') return rpc('act_prog', { p_cid: id, p_item: a.item, p_what: a.what, p_use: a.use || {} });
       fail('Ação desconhecida.');
     },
     async members(id) {
@@ -1381,6 +1504,8 @@ window.LC = window.LC || {};
     },
     async setSlot(id, uid, slot) { const { error } = await sb.from('members').update({ slot: slot || null }).eq('campaign_id', id).eq('user_id', uid); if (error) fail(/duplicate|unique/i.test(error.message) ? 'Esse personagem já está com outra conta.' : error.message); },
     ensureSlot: id => rpc('ensure_slot', { p_cid: id }),
+    giveXp: (id, xp) => rpc('give_xp', { p_cid: id, p_xp: xp }),
+    giveAll: (id, cur, v) => rpc('give_all', { p_cid: id, p_cur: cur, p_n: v }),
     async removeMember(id, uid) { ok(await sb.from('members').delete().eq('campaign_id', id).eq('user_id', uid)); },
     newCode: id => rpc('new_code', { p_cid: id })
   };
@@ -1459,20 +1584,20 @@ window.LC = window.LC || {};
     const marked = []; const seen = new Set();
     r.ids.forEach((id, ix) => {
       const sh = (r.shards || [])[ix] || 0, it = sh ? ((r.peek || {})[id] || LC.item(id)) : LC.item(id); if (!it) return;
-      const isNew = !sh && !(before[it.id] > 0) && !seen.has(it.id); if (!sh) seen.add(it.id); marked.push({ it, isNew, shard: sh });
+      const isNew = !sh && !(before[it.id] > 0) && !seen.has(it.id); if (!sh) seen.add(it.id); marked.push({ it, isNew, shard: sh, cur: (r.scur || [])[ix] });
     });
     await LC.playExtract(marked, b);
     LC.busy = false; LC.render();
   };
 
   /* ---------- Animação da Extração ---------- */
-  LC.cardHTML = (it, isNew, shard) => {
-    const R = LC.RAR[it.rarity] || LC.RAR[1]; const n = LC.S.st.inv[it.id] || 1;
+  LC.cardHTML = (it, isNew, shard, cur) => {
+    const R = LC.RAR[it.rarity] || LC.RAR[1];
     return `<div class="gcard r${it.rarity}" style="--rc:${R.c}">
       <div class="gcard-art ${it.img ? '' : 'noimg'}">${it.img ? LC.artImg(it.img, it.art) : '?'}</div>
       <div class="gcard-chain"></div>
-      <div class="gcard-rar">${LC.rarImg(it.rarity)}</div>${isNew ? '<div class="gcard-new">NEW!</div>' : ''}${shard ? `<div class="gcard-shard"><small>DE OUTRO JOGADOR</small>VIROU <b>+${shard}</b> ${LC.esc(LC.S.camp.labels.shard || 'Shards')}</div>` : ''}
-      <div class="gcard-hex">${it.sin ? `<img src="${LC.ui('sin-' + it.sin)}" alt="">` : `<span>${LC.esc(it.type)}</span>`}<b>${n}</b></div>${it.dmg ? `<img class="gcard-dmg" src="${LC.ui('dmg-' + it.dmg)}" alt="">` : ''}
+      <div class="gcard-rar">${LC.rarImg(it.rarity)}</div>${isNew ? '<div class="gcard-new">NEW!</div>' : ''}${shard ? `<div class="gcard-shard"><small>${it.owner && it.owner !== LC.S.st.playerId ? 'DE OUTRO JOGADOR' : 'REPETIDO'}</small>VIROU <b>+${shard}</b> ${LC.esc(cur ? LC.curName(cur) : 'Shards')}</div>` : ''}
+      <div class="gcard-hex">${it.sin ? `<img src="${LC.ui('sin-' + it.sin)}" alt="">` : `<span>${LC.esc(it.type)}</span>`}</div>${it.dmg ? `<img class="gcard-dmg" src="${LC.ui('dmg-' + it.dmg)}" alt="">` : ''}
       <div class="gcard-name">${LC.esc(it.name)}</div></div>`;
   };
 
@@ -1497,7 +1622,7 @@ window.LC = window.LC || {};
     LC.$('.gx-skip', ov).onclick = e => { e.stopPropagation(); skipped = true; };
     ov.addEventListener('click', () => { if (ov.classList.contains('reveal')) ov._next && ov._next(); });
     const cardsEl = LC.$('.gx-cards', ov);
-    cardsEl.innerHTML = marked.map(m => `<div class="gx-slot">${LC.cardHTML(m.it, m.isNew, m.shard)}<div class="gx-burst" style="background-image:url('${LC.ui(m.it.type === 'EGO' && m.it.rarity > 1 ? 'burst-ego' : 'burst-' + m.it.rarity)}')"></div><div class="gcard-back"><span>?</span></div></div>`).join('');
+    cardsEl.innerHTML = marked.map(m => `<div class="gx-slot">${LC.cardHTML(m.it, m.isNew, m.shard, m.cur)}<div class="gx-burst" style="background-image:url('${LC.ui(m.it.type === 'EGO' && m.it.rarity > 1 ? 'burst-ego' : 'burst-' + m.it.rarity)}')"></div><div class="gcard-back"><span>?</span></div></div>`).join('');
     const slots = LC.$$('.gx-slot', cardsEl);
     const finish = () => { ov.remove(); done(); };
     LC.$('[data-ok]', ov).onclick = e => { e.stopPropagation(); A.ok(); finish(); };
@@ -1827,23 +1952,126 @@ window.LC = window.LC || {};
 
   const ID_STATS = [['hp', 'Vida', 'stat-hp'], ['speed', 'Velocidade', 'stat-speed'], ['def', 'Defesa', 'stat-def']];
 
+  const ROMAN = ['', 'I', 'II', 'III', 'IV'];
+  const tierImg = (t, cls = '') => `<img class="${cls}" src="${LC.ui('tier-' + t)}" title="Enlace ${ROMAN[t]}" alt="Enlace ${ROMAN[t]}">`;
+  const progOf = it => LC.engine.progOf(LC.S.st, it);
+  /* nível e enlace do ID (só para quem tem); os dois botões abrem uma janela */
+  const progHTML = it => {
+    if (!LC.owns(it.id)) return '';
+    const E = LC.engine, c = E.cfg(LC.S.camp), p = progOf(it), max = +c.maxLevel || 1, need = Math.max(1, +c.xpPerLevel || 1), full = p.lv >= max;
+    const isId = it.type === 'ID', on = isId && it.sinner && (E.equipped(LC.S.camp, LC.S.st, LC.S.st.playerId, it.sinner) || {}).id === it.id;
+    return `<div class="pg">
+      <div class="pg-row">${!isId ? '' : `<div class="pg-lv"><small>LV</small><b>${p.lv}</b></div>
+        <div class="pg-xp"><div class="xpbar"><i style="width:${full ? 100 : Math.min(100, p.xp / need * 100)}%"></i></div><small>${full ? 'MÁX' : p.xp + '/' + need}</small></div>
+        <button class="pg-btn ${full ? 'dis' : ''}" data-act="prog-xp" data-id="${it.id}"><b>Subir de Nível</b></button>`}
+        <span class="pg-tier">${tierImg(p.t)}</span>
+        <button class="pg-btn ${p.t >= 4 ? 'dis' : ''}" data-act="prog-tier" data-id="${it.id}"><b>Enlaçar</b></button></div>
+      ${isId && it.sinner && visibleSinner(it.sinner) ? `<button class="pg-eq ${on ? 'on' : ''}" data-act="prog-equip" data-id="${it.id}">${on ? '✔ EQUIPADO' : 'EQUIPAR'}</button>` : ''}</div>`;
+  };
+  /* depois de gastar: redesenha; se a ficha estava numa janela, abre de novo atualizada */
+  const afterProg = (id, msg) => {
+    LC.sfx.ok && LC.sfx.ok(); LC.toast(msg);
+    const hadFicha = $('.modal .ficha', $('#stage'));
+    $$('.modal', $('#stage')).forEach(m => m.remove()); LC.render();
+    if (hadFicha) itemModal(LC.item(id));
+  };
+  const spend = async (args, msg) => {
+    if (LC.busy) return; LC.busy = true;
+    try { await LC.act('prog', args); } catch (e) { LC.busy = false; LC.sfx.err(); return LC.toast(LC.userErr(e)); }
+    LC.busy = false; afterProg(args.item, msg);
+  };
+  const upModal = (title, okLabel) => LC.modal(`<h3>${title}</h3><div class="up"><div class="up-l"></div><div class="up-r"></div></div>
+    <div class="up-f"><button class="up-btn" data-u="cancel">✕ Cancelar</button><button class="up-btn go" data-u="ok">✓ ${okLabel}</button></div>`, 'wide up-modal');
+
+  /* escolher quantos tickets de cada tipo, ver o antes ▸ depois e confirmar */
+  function levelModal(id) {
+    const it = LC.item(id), E = LC.engine, c = E.cfg(LC.S.camp), w = LC.S.st.wallet, p = progOf(it);
+    const max = +c.maxLevel || 1, need = Math.max(1, +c.xpPerLevel || 1); if (p.lv >= max) return LC.toast('Nível máximo.');
+    const use = { 1: 0, 2: 0, 3: 0, 4: 0 }, m = upModal('Melhorar', 'Confirmar');
+    const have = n => w['xp' + n] || 0, val = n => +c['x' + n] || 0;
+    const after = () => E.addXp(LC.S.camp, { ...p }, E.TICKETS.reduce((s, n) => s + use[n] * val(n), 0));
+    const draw = () => {
+      const q = after(), any = E.TICKETS.some(n => use[n]), full = q.lv >= max;
+      const rows = ID_STATS.map(([k, label, ic]) => { const a = levelStat(it, k, p.lv) || '—', b = levelStat(it, k, q.lv) || '—';
+        return `<div class="up-st ${a !== b ? 'up' : ''}"><img src="${LC.ui(ic)}" alt=""><span>${label}</span><b>${esc(a)}</b><i>▸</i><b>${esc(b)}</b></div>`; }).join('');
+      const got = [...levelRows(it).filter(r => +r.lv > p.lv && +r.lv <= q.lv && r.text).map(r => `Nv ${+r.lv}: ${r.text}`),
+        ...[...(it.skills || []), ...(it.passives || [])].filter(k => (+k.lmin || 1) > p.lv && (+k.lmin || 1) <= q.lv).map(k => 'Libera: ' + (k.name || 'habilidade'))];
+      $('.up-l', m).innerHTML = `<h5>NÍVEL</h5><div class="up-lv"><span>LV ${p.lv}</span><i>▸</i><b>${q.lv}</b></div>
+        <div class="xpbar"><i style="width:${full ? 100 : q.xp / need * 100}%"></i></div><small>${full ? 'Nível máximo' : `EXP ${q.xp}/${need}`}</small>
+        <h5>ESTADO</h5>${rows}${got.map(t => `<div class="up-got">${esc(t)}</div>`).join('')}`;
+      $('.up-r', m).innerHTML = `<h5>ITENS</h5>${E.TICKETS.map(n => `<div class="up-it">${ico('xp' + n)}<div class="up-n"><b>${esc(LC.curName('xp' + n))}</b><small>+${val(n)} XP · Tenho: ${have(n)}</small></div>
+        <div class="up-q"><button data-u="zero" data-n="${n}" ${use[n] ? '' : 'disabled'}>«</button><button data-u="less" data-n="${n}" ${use[n] ? '' : 'disabled'}>−</button><em>${use[n]}</em><button data-u="more" data-n="${n}" ${use[n] < have(n) && !full ? '' : 'disabled'}>+</button><button data-u="fill" data-n="${n}" ${use[n] < have(n) && !full ? '' : 'disabled'}>»</button></div></div>`).join('')}`;
+      $('[data-u=ok]', m).disabled = !any;
+    };
+    m.addEventListener('click', e => {
+      const b = e.target.closest('[data-u]'); if (!b || b.disabled) return; const a = b.dataset.u, n = +b.dataset.n; LC.sfx.click();
+      if (a === 'cancel') return m.remove();
+      if (a === 'ok') return spend({ item: id, what: 'xp', use: { ...use } }, 'Nível aumentado!');
+      if (a === 'zero') use[n] = 0; if (a === 'less') use[n]--; if (a === 'more') use[n]++;
+      if (a === 'fill') while (use[n] < have(n) && val(n) > 0 && after().lv < max) use[n]++;
+      draw();
+    });
+    draw();
+  }
+
+  /* o que melhora no próximo enlace e quanto custa */
+  function tierModal(id) {
+    const it = LC.item(id), E = LC.engine, c = E.cfg(LC.S.camp), w = LC.S.st.wallet, p = progOf(it);
+    if (p.t >= 4) return LC.toast('Enlace máximo.');
+    const next = p.t + 1, m = upModal(`Enlaçar <span class="up-tt">${tierImg(p.t)}<i>▸</i>${tierImg(next)}</span>`, 'Enlaçar');
+    const news = [...(it.skills || []).map(k => ({ ...k, tag: (LC.SKILL_KINDS.find(x => x[0] === k.kind) || ['', 'Habilidade'])[1] })), ...(it.passives || []).map(k => ({ ...k, tag: 'Passiva' }))].filter(k => (+k.tmin || 1) === next);
+    $('.up-l', m).innerHTML = `<h5>HABILIDADES MELHORADAS</h5>${news.length ? news.map(k => `<div class="up-sk"><small>${esc(k.tag)}</small><b>${esc(k.name || 'Sem nome')}</b>
+        <span>${[k.power ? 'Poder ' + esc(k.power) : '', k.coin ? 'Moeda ' + esc(k.coin) : '', k.coins ? '×' + esc(k.coins) : ''].filter(Boolean).join(' · ')}</span>${k.desc ? `<p>${LC.nl2br(k.desc)}</p>` : ''}</div>`).join('') : '<p class="empty s">Nenhuma habilidade nova cadastrada neste enlace.</p>'}`;
+    const costs = [[E.shardCur(LC.S.camp, it.owner || LC.S.st.playerId), +c['c' + next] || 0], [c.resCur || 'thread', +c['r' + next] || 0]];
+    $('.up-r', m).innerHTML = `<h5>NECESSÁRIO</h5>${costs.map(([cur, n]) => `<div class="up-it">${ico(cur)}<div class="up-n"><b>${esc(LC.curName(cur))}</b><small>Tenho: ${w[cur] || 0}</small></div><div class="up-cost ${(w[cur] || 0) < n ? 'poor' : ''}">${w[cur] || 0}/${n}</div></div>`).join('')}`;
+    $('[data-u=ok]', m).disabled = costs.some(([cur, n]) => (w[cur] || 0) < n);
+    m.addEventListener('click', e => {
+      const b = e.target.closest('[data-u]'); if (!b || b.disabled) return; LC.sfx.click();
+      if (b.dataset.u === 'cancel') return m.remove();
+      spend({ item: id, what: 'tier' }, 'Enlace concluído!');
+    });
+  }
+
+  /* habilidades/passivas por enlace: o jogador vê só as do enlace dele; o mestre vê todas, marcadas */
+  const forTier = (it, list) => {
+    const { t, lv } = progOf(it), player = LC.S.mode === 'player';
+    return (list || []).filter(k => !player || (t >= (+k.tmin || 1) && t <= (+k.tmax || 4) && lv >= (+k.lmin || 1)));
+  };
+  const tierTag = k => { const a = +k.tmin || 1, b = +k.tmax || 4, l = +k.lmin || 1; return LC.S.mode === 'player' ? '' : (a > 1 || b < 4 ? `<em class="sk-t">Enlace ${ROMAN[a]}${b > a ? '–' + ROMAN[b] : ''}</em>` : '') + (l > 1 ? `<em class="sk-t">Nv ${l}+</em>` : ''); };
+  /* ganhos por nível definidos pelo mestre */
+  const levelRows = it => (it.levels || []).filter(r => +r.lv > 0).sort((a, b) => a.lv - b.lv);
+  const levelStat = (it, k, lv = progOf(it).lv) => {
+    let v = it[k];
+    for (const r of levelRows(it)) {
+      if (+r.lv > lv || r[k] === undefined || r[k] === '') continue;
+      if (k === 'speed') v = r[k]; else if (!isNaN(+r[k]) && !isNaN(+(v || 0))) v = +(v || 0) + (+r[k]);
+    }
+    return v;
+  };
+  const levelsHTML = it => {
+    const rows = levelRows(it), lv = progOf(it).lv; if (!rows.length) return '';
+    return `<h5>GANHOS POR NÍVEL</h5>${rows.map(r => `<div class="lvr ${+r.lv <= lv && LC.owns(it.id) ? 'on' : ''}"><b>Nv ${+r.lv}</b><span>${[+r.hp ? '+' + +r.hp + ' Vida' : '', +r.def ? '+' + +r.def + ' Defesa' : '', r.speed ? 'Velocidade ' + esc(r.speed) : '', r.text ? esc(r.text) : ''].filter(Boolean).join(' · ')}</span></div>`).join('')}`;
+  };
+
   /* blocos de informação de uma ID/EGO (ficha e tela do pecador) */
   const fichaSecs = it => {
     let i = 0; const sec = (cls, html) => html ? `<section class="f-sec ${cls}" style="--i:${i++}">${html}</section>` : '';
     const attrs = (it.attrs || []).filter(a => a.k);
     const res = (it.resist || []).filter(r => r.dmg);
     const effs = (it.effects || []).map(id => effChip(id)).join('');
-    const sk = (it.skills || []).map((k, ix) => `<div class="sk" style="--i:${ix}">
-        <div class="sk-h"><span class="sk-k">${esc((LC.SKILL_KINDS.find(x => x[0] === k.kind) || ['', 'Habilidade'])[1])}</span><b>${esc(k.name || 'Sem nome')}</b>
+    const sk = forTier(it, it.skills).map((k, ix) => `<div class="sk" style="--i:${ix}">
+        <div class="sk-h"><span class="sk-k">${esc((LC.SKILL_KINDS.find(x => x[0] === k.kind) || ['', 'Habilidade'])[1])}</span><b>${esc(k.name || 'Sem nome')}</b>${tierTag(k)}
           <span class="sk-m">${k.sin ? `<img src="${LC.ui('sin-' + k.sin)}" title="${esc(SINN[k.sin] || '')}" alt="">` : ''}${k.dmg ? `<img src="${LC.ui('dmg-' + k.dmg)}" title="${esc(DMGN[k.dmg] || '')}" alt="">` : ''}</span></div>
         <div class="sk-n">${k.power ? `<span>Poder <b>${esc(k.power)}</b></span>` : ''}${k.coin ? `<span>Moeda <b>${esc(k.coin)}</b></span>` : ''}${k.coins ? `<span>Moedas <b>×${esc(k.coins)}</b></span>` : ''}${k.cost ? `<span>Custo <b>${esc(k.cost)}</b></span>` : ''}</div>
         ${k.cond ? `<div class="sk-c"><i>CONDIÇÃO</i> ${esc(k.cond)}</div>` : ''}${k.desc ? `<p>${LC.nl2br(k.desc)}</p>` : ''}
         ${(k.effects || []).length ? `<div class="effs">${effList(k.effects)}</div>` : ''}</div>`).join('');
-    const ps = (it.passives || []).map((k, ix) => `<div class="sk pas" style="--i:${ix}"><div class="sk-h"><span class="sk-k">Passiva</span><b>${esc(k.name || 'Sem nome')}</b></div>
+    const ps = forTier(it, it.passives).map((k, ix) => `<div class="sk pas" style="--i:${ix}"><div class="sk-h"><span class="sk-k">Passiva</span><b>${esc(k.name || 'Sem nome')}</b>${tierTag(k)}</div>
         ${k.cond ? `<div class="sk-c"><i>CONDIÇÃO</i> ${esc(k.cond)}</div>` : ''}${k.desc ? `<p>${LC.nl2br(k.desc)}</p>` : ''}${(k.effects || []).length ? `<div class="effs">${effList(k.effects)}</div>` : ''}</div>`).join('');
-    const stats = it.type === 'ID' || ID_STATS.some(([k]) => it[k]) ? `<div class="stats">${ID_STATS.map(([k, n, ic]) => `<div class="stat"><img src="${LC.ui(ic)}" alt=""><b>${esc(it[k] || '—')}</b><small>${n}</small></div>`).join('')}</div>` : '';
+    const stats = it.type === 'ID' || ID_STATS.some(([k]) => it[k]) ? `<div class="stats">${ID_STATS.map(([k, n, ic]) => `<div class="stat"><img src="${LC.ui(ic)}" alt=""><b>${esc(levelStat(it, k) || '—')}</b><small>${n}</small></div>`).join('')}</div>` : '';
     return [
       sec('f-st', stats),
+      sec('f-pg', progHTML(it)),
+      sec('f-lv', levelsHTML(it)),
 
       sec('f-d', it.desc ? `<p class="f-desc">${LC.nl2br(it.desc)}</p>` : ''),
       sec('f-a', attrs.length ? `<h5>ATRIBUTOS</h5><div class="f-attrs">${attrs.map(a => `<div><small>${esc(a.k)}</small><b>${esc(a.v)}</b></div>`).join('')}</div>` : ''),
@@ -1856,18 +2084,18 @@ window.LC = window.LC || {};
 
   /* ficha completa de uma ID/EGO (usada no acervo, no modal e na prévia do mestre) */
   LC.fichaHTML = (it, o = {}) => {
-    const c = LC.S.camp, R = LC.RAR[it.rarity] || LC.RAR[1], sn = LC.sinner(it.sinner), mine = LC.owns(it.id), n = LC.S.st.inv[it.id] || (mine ? 1 : 0);
+    const c = LC.S.camp, R = LC.RAR[it.rarity] || LC.RAR[1], sn = LC.sinner(it.sinner), mine = LC.owns(it.id);
     const mask = it.secret && it.name === '???';
     const sins = [...new Set([it.sin, ...(it.sins || [])].filter(Boolean))];
     return `<div class="ficha ${o.cls || ''} ${mask ? 'masked' : ''}" style="--rc:${R.c}">
       <div class="f-art ${it.img ? '' : 'noimg'}">${it.img && !mask ? LC.artImg(it.img, it.art, 'f-artimg') : `<div class="f-q">?</div>`}<i class="f-shade"></i>
-        <div class="f-badges">${LC.rarImg(it.rarity)}${it.tier ? `<img src="${LC.ui('tier-' + it.tier)}" title="Tier ${it.tier}" alt="">` : ''}</div>
+        <div class="f-badges">${LC.rarImg(it.rarity)}${mask ? '' : tierImg(progOf(it).t)}</div>
         ${it.icon && !mask ? `<img class="f-icon" src="${LC.url(it.icon)}" alt="">` : ''}</div>
       <div class="f-main">
         ${o.back ? `<button class="fbk" data-back>‹ ${esc(o.back)}</button>` : ''}
         <div class="f-head" style="--i:0"><small>${esc(it.type)}${sn && !mask ? ' · ' + esc(sn.name) : ''}${it.owner ? ' · EXCLUSIVA' : ''}</small><h2>${mask ? '???' : esc(it.name)}</h2>
           <div class="f-tags">${sins.map(k => `<span class="bdg"><img src="${LC.ui('sin-' + k)}" alt="">${esc(SINN[k] || k)}</span>`).join('')}${it.dmg ? `<span class="bdg"><img src="${LC.ui('dmg-' + it.dmg)}" alt="">${esc(DMGN[it.dmg] || '')}</span>` : ''}</div>
-          <div class="f-own ${mine ? 'yes' : ''}">${mine ? `Você possui${n > 1 ? ' ×' + n : ''}` : LC.S.mode === 'player' ? 'Você ainda não possui' : it.owner ? 'Só ' + esc((c.players.find(p => p.id === it.owner) || {}).name || '—') + ' consegue pegar' : 'Qualquer jogador pode conseguir'}</div></div>
+          <div class="f-own ${mine ? 'yes' : ''}">${mine ? 'Você possui' : LC.S.mode === 'player' ? 'Você ainda não possui' : it.owner ? 'Só ' + esc((c.players.find(p => p.id === it.owner) || {}).name || '—') + ' consegue pegar' : 'Qualquer jogador pode conseguir'}</div></div>
         ${mask ? `<section class="f-sec" style="--i:1"><p class="f-desc">Este conteúdo é secreto até você obtê-lo.</p></section>` : fichaSecs(it)}
       </div></div>`;
   };
@@ -1878,16 +2106,18 @@ window.LC = window.LC || {};
   const sinStage = id => {
     const c = LC.S.camp, s = LC.sinner(id), idx = c.sinners.findIndex(x => x.id === id) + 1; if (!s) return '';
     const ok = visibleSinner(id), its = ok ? c.items.filter(i => i.sinner === id && shown(i) && !(i.secret && i.name === '???')).sort((a, b) => (a.order || 0) - (b.order || 0)) : [];
-    const it = its.find(i => i.id === LC.S.sinPick), img = it ? it.img : s.img, art = it ? it.art : s.art;
+    const eq = (LC.engine.equipped(c, LC.S.st, LC.S.st.playerId, id) || {}).id;
+    const pick = LC.S.sinPick == null ? eq : LC.S.sinPick;
+    const it = its.find(i => i.id === pick), img = it ? it.img : s.img, art = it ? it.art : s.art;
     const num = `LCB · ${String(idx).padStart(2, '0')}/${String(c.sinners.length).padStart(2, '0')}`;
     const strip = its.length ? `<div class="idstrip">
         <button class="idc base ${it ? '' : 'on'}" data-idpick=""><span>${s.img ? LC.artImg(s.img, s.art) : '?'}</span><b>Pecador</b></button>
-        ${its.map(i => `<button class="idc ${it && it.id === i.id ? 'on' : ''}" style="--rc:${(LC.RAR[i.rarity] || LC.RAR[1]).c}" data-idpick="${i.id}" data-edit="items:${i.id}"><span>${i.img ? LC.artImg(i.img, i.art) : '?'}</span>${LC.rarImg(i.rarity)}<b>${esc(i.name)}</b></button>`).join('')}</div>` : '';
+        ${its.map(i => `<button class="idc ${it && it.id === i.id ? 'on' : ''}" style="--rc:${(LC.RAR[i.rarity] || LC.RAR[1]).c}" data-idpick="${i.id}" data-edit="items:${i.id}"><span>${i.img ? LC.artImg(i.img, i.art) : '?'}</span>${LC.rarImg(i.rarity)}<b>${esc(i.name)}</b>${i.id === eq ? '<em>EQUIPADO</em>' : ''}</button>`).join('')}</div>` : '';
     const sins = it ? [...new Set([it.sin, ...(it.sins || [])].filter(Boolean))] : [];
     const tags = it ? `<div class="f-tags">${sins.map(k => `<span class="bdg"><img src="${LC.ui('sin-' + k)}" alt="">${esc(SINN[k] || k)}</span>`).join('')}${it.dmg ? `<span class="bdg"><img src="${LC.ui('dmg-' + it.dmg)}" alt="">${esc(DMGN[it.dmg] || '')}</span>` : ''}</div>` : '';
     return `<div class="sstage-in ${ok ? '' : 'lock'}" style="--rc:${it ? (LC.RAR[it.rarity] || LC.RAR[1]).c : '#9a6630'}" data-edit="sinners:${s.id}">
       <div class="sst-art ${img && ok ? '' : 'noimg'}">${img && ok ? LC.artImg(img, art, 'sst-img') : '<div class="f-q">?</div>'}<i class="sst-shade"></i>
-        ${it ? `<div class="f-badges">${LC.rarImg(it.rarity)}${it.tier ? `<img src="${LC.ui('tier-' + it.tier)}" alt="">` : ''}</div>` : ''}</div>
+        ${it ? `<div class="f-badges">${LC.rarImg(it.rarity)}${tierImg(progOf(it).t)}</div>` : ''}</div>
       <div class="sst-info"><small>${num}${it ? ' · ' + esc(s.name) + ' · ' + esc(it.type) : ''}</small><h2>${it ? esc(it.name) : ok ? esc(s.name) : '???'}</h2>
         ${strip}
         ${it ? tags + fichaSecs(it) : `<p>${ok ? LC.nl2br(s.desc || '') : 'Você ainda não possui este pecador.'}</p>${ok && !its.length ? `<p class="empty s">${LC.S.mode === 'player' ? 'Você ainda não tem nenhum ID deste pecador.' : 'Nenhum ID ligado a este pecador.'}</p>` : ''}`}</div></div>`;
@@ -1906,7 +2136,7 @@ window.LC = window.LC || {};
       const o = LC.owns(i.id), R = LC.RAR[i.rarity] || LC.RAR[1], mk = i.secret && i.name === '???';
       return `<div class="ac ${o ? '' : 'lock'}" style="--rc:${R.c}" data-ficha="${i.id}" data-edit="items:${i.id}">
           <div class="ac-art ${i.img && !mk ? '' : 'noimg'}">${i.img && !mk ? LC.artImg(i.img, i.art) : '?'}</div>
-          <div class="ac-r">${LC.rarImg(i.rarity)}</div>${!mk && i.tier ? `<img class="ac-tier" src="${LC.ui('tier-' + i.tier)}" alt="">` : ''}${!mk && i.sin ? `<img class="ac-sin" src="${LC.ui('sin-' + i.sin)}" alt="">` : ''}${o ? `<div class="ac-n">×${LC.S.st.inv[i.id] || 1}</div>` : ''}
+          <div class="ac-r">${LC.rarImg(i.rarity)}</div>${!mk ? tierImg(progOf(i).t, 'ac-tier') : ''}${!mk && i.sin ? `<img class="ac-sin" src="${LC.ui('sin-' + i.sin)}" alt="">` : ''}${o ? `<div class="ac-n">Nv ${progOf(i).lv}</div>` : ''}
           <div class="ac-t">${mk ? '' : esc(i.type)}${i.owner ? ' · SEU' : ''}</div><div class="ac-name">${mk ? '???' : esc(i.name)}</div></div>`;
     }).join('') : `<p class="empty">${c.items.some(shown) ? 'Nada encontrado com esse filtro.' : S.mode === 'player' ? 'Você ainda não tem nenhum ID ou EGO.' : 'O mestre ainda não publicou IDs ou EGOs.'}</p>`;
   };
@@ -2155,7 +2385,7 @@ window.LC = window.LC || {};
       if (d.filter) { S.filter = d.filter; return LC.render(); }
       if (d.slot) { S.focusP = S.focusP === d.slot ? null : d.slot; return updateTV(); }
       if (d.sinner) { if (S.selSin === d.sinner) return; S.selSin = d.sinner; S.sinPick = null; return updateSinStage(); }
-      if (d.idpick !== undefined) { S.sinPick = d.idpick || null; return updateSinStage(); }
+      if (d.idpick !== undefined) { S.sinPick = d.idpick; return updateSinStage(); }
       if (d.ficha) { S.sub = 'acervo'; S.ficha = d.ficha; S.page = 'sinners'; return LC.render(); }
       if (d.back !== undefined) { S.ficha = null; return LC.render(); }
       if (d.itemInfo) return itemModal(LC.item(d.itemInfo));
@@ -2173,6 +2403,9 @@ window.LC = window.LC || {};
         case 'rates': return ratesModal(S.camp.banners.find(x => x.id === S.sub));
         case 'hist': { const h2 = S.st.hist.filter(x => true).slice(0, 25);
           return LC.modal(`<h3>Histórico</h3><div class="rt scroll">${h2.map(x => `<div class="rt-g"><h5>${esc(x.b)}<span>${new Date(x.t).toLocaleString('pt-BR')}</span></h5><div class="hist">${x.ids.map(id => { const i = LC.item(id); return i ? `<span style="--rc:${LC.RAR[i.rarity].c}">${esc(i.name)}</span>` : ''; }).join('')}</div></div>`).join('') || '<p class="empty">Nenhuma extração ainda.</p>'}</div>`, 'wide'); }
+        case 'prog-equip': return spend({ item: d.id, what: 'equip' }, 'ID equipado!');
+        case 'prog-xp': return levelModal(d.id);
+        case 'prog-tier': return tierModal(d.id);
         case 'buy': $$('.modal', stage).forEach(m => m.remove()); return buy(d.id);
         case 'claim': return claim([d.id]);
         case 'mclaim': case 'm-next': case 'm-done': case 'm-undo': return markerAct(d);
@@ -2277,7 +2510,10 @@ window.LC = window.LC || {};
       const rr = await LC.net.loadCampaign(id);
       const next = LC.normalize(rr.camp); next.id = id;
       const slotChanged = (m2.slot || null) !== (LC.S.st.playerId || null);
-      if (JSON.stringify(next) === JSON.stringify(LC.S.camp) && !slotChanged) return;
+      const st2 = { ...m2.state, playerId: m2.slot || null }, mine = x => JSON.stringify([x.wallet, x.inv, x.prog, x.equip]);
+      const stChanged = !LC.busy && mine(st2) !== mine(LC.S.st);
+      if (stChanged) { LC.S.st.wallet = st2.wallet; LC.S.st.inv = st2.inv; LC.S.st.prog = st2.prog; LC.S.st.equip = st2.equip; }
+      if (JSON.stringify(next) === JSON.stringify(LC.S.camp) && !slotChanged && !stChanged) return;
       LC.S.camp = next;
       if (slotChanged) { LC.S.st.playerId = m2.slot || null; if (!LC.S.st.playerId) return LC.screenWait(); LC.start(); return; }
       if (!LC.S.st.playerId) return;
@@ -2422,16 +2658,40 @@ window.LC = window.LC || {};
     draw(); return box;
   };
 
+  /* dar XP (nos IDs equipados) ou recursos para todos os jogadores de uma vez */
+  const giveBox = () => {
+    const S = LC.S, c = S.camp, cfg = LC.engine.cfg(c), o = { xp: +cfg.xpPerLevel || 100, cur: 'xp1', n: 1 };
+    const curName = id => (LC.curs().find(x => x.id === id) || { name: id }).name;
+    const run = async (btn, fn) => {
+      btn.disabled = true;
+      try { await LC.saveNow(); await fn(); S.members = await LC.net.members(c.id); LC.buildPanel(); LC.render(); }
+      catch (e) { LC.toast(e.message || 'Não consegui enviar.'); }
+      btn.disabled = false;
+    };
+    return sec('Dar para todos os jogadores',
+      note('O XP vai direto para os IDs equipados de cada jogador (quem não escolheu, usa o ID inicial) e o nível sobe sozinho.'),
+      h('div', { class: 'row' }, F.num(o, 'xp', 'XP', 1), h('button', { type: 'button', class: 'mb', onclick: e => run(e.target, async () => {
+        const n = await LC.net.giveXp(c.id, o.xp); LC.engine.giveXp(c, S.st, S.st.playerId, o.xp); LC.saveState(); LC.toast(`XP entregue em ${n} ID(s) equipado(s).`); }) }, 'Dar XP nos IDs equipados')),
+      h('div', { class: 'row' }, F.num(o, 'n', 'Quantidade', 1), F.select(o, 'cur', 'O quê', LC.curs().map(x => [x.id, x.name])), h('button', { type: 'button', class: 'mb ghost', onclick: e => run(e.target, async () => {
+        const n = await LC.net.giveAll(c.id, o.cur, o.n); S.st.wallet[o.cur] = (S.st.wallet[o.cur] || 0) + o.n; LC.saveState(); LC.toast(`${o.n} ${curName(o.cur)} para ${n} jogador(es).`); }) }, 'Dar para todos')));
+  };
+
+  const tierRange = k => h('div', { class: 'grid2' },
+    F.select(k, 'tmin', 'Aparece a partir do enlace', [[1, 'I'], [2, 'II'], [3, 'III'], [4, 'IV']]),
+    F.select(k, 'tmax', 'Vale até o enlace', [[4, 'IV (não some)'], [1, 'I'], [2, 'II'], [3, 'III']]),
+    F.num(k, 'lmin', 'A partir do nível', 1));
+
   function itemBody(i) {
     const c = LC.S.camp; LC.normItem(i);
     const prev = h('button', { type: 'button', class: 'mb ghost', onclick: () => LC.modal(`<div class="fwrap prevf">${LC.fichaHTML(i, {})}</div>`, 'ficha-modal') }, '👁 Ver como o jogador vê');
     return [prev,
       sec('Identidade', h('div', { class: 'grid2' }, F.select(i, 'type', 'Tipo', [['ID', 'ID'], ['EGO', 'EGO']]), F.select(i, 'rarity', 'Raridade', [[1, '0 · comum'], [2, '00 · raro'], [3, '000 · épico']])),
         F.text(i, 'name', 'Nome'), F.select(i, 'sinner', 'Pecador', [['', '— nenhum —'], ...c.sinners.map(s => [s.id, s.name])]),
-        h('div', { class: 'grid3' }, F.select(i, 'sin', 'Pecado / afinidade', [['', '—'], ...LC.SINS]), F.select(i, 'dmg', 'Tipo de dano', [['', '—'], ...LC.DMG]), F.select(i, 'tier', 'Tier', [[0, '—'], [1, 'I'], [2, 'II'], [3, 'III'], [4, 'IV'], [5, 'V']])),
+        h('div', { class: 'grid3' }, F.select(i, 'sin', 'Pecado / afinidade', [['', '—'], ...LC.SINS]), F.select(i, 'dmg', 'Tipo de dano', [['', '—'], ...LC.DMG]), F.select(i, 'tier', 'Enlace inicial', [[1, 'I (normal)'], [2, 'II'], [3, 'III'], [4, 'IV']]), F.num(i, 'lvStart', 'Nível inicial', 1)),
         F.area(i, 'desc', 'Descrição', 3)),
       sec('Vida, velocidade e defesa (deste ID)', h('div', { class: 'grid3' }, F.text(i, 'hp', 'Vida', 'ex.: 80'), F.text(i, 'speed', 'Velocidade', 'ex.: 3-6'), F.text(i, 'def', 'Defesa', 'ex.: 2'))),
-      sec('De quem é', F.select(i, 'owner', 'De qual jogador é este ID', [['', 'De todos (qualquer um pode conseguir)'], ...c.players.map(p => [p.id, p.name + ' — só ele pode conseguir'])]),
+      sec('O que este ID ganha em cada nível', note('Cada linha é um nível. Vida e defesa somam; velocidade substitui. Use o texto para qualquer outra coisa.'), sub(i.levels, { add: 'Nível', make: () => ({ lv: Math.max(1, ...i.levels.map(r => +r.lv || 1)) + 1, hp: '', def: '', speed: '', text: '' }), label: r => 'Nível ' + r.lv, row: r => [h('div', { class: 'grid4' }, F.num(r, 'lv', 'Nível', 1), F.text(r, 'hp', '+ Vida'), F.text(r, 'def', '+ Defesa'), F.text(r, 'speed', 'Velocidade nova')), F.text(r, 'text', 'O que mais ganha')] })),
+      sec('De quem é', F.check(i, 'starter', 'ID inicial: o jogador já começa com ele (o dono; sem dono, quem tiver este pecador)'), F.select(i, 'owner', 'De qual jogador é este ID', [['', 'De todos (qualquer um pode conseguir)'], ...c.players.map(p => [p.id, p.name + ' — só ele pode conseguir'])]),
         note('Isto NÃO coloca no inventário. Ele precisa conseguir na extração, na dispensa, num código ou numa recompensa (para entregar direto, mande pela Caixa de entrada). Se outro jogador sortear, vira shard. O slot é preenchido pela ordem de entrada (o 1º que entrar, sem contar você, é o Jogador 1).'),
         h('div', { class: 'grid3' }, F.check(i, 'active', 'Ativo'), F.check(i, 'secret', 'Secreto até obter (???)'), F.num(i, 'order', 'Ordem'))),
       sec('Arte', F.img(i, 'img', 'Arte (card e ficha)', 'art'), F.frame(i, 'img', 'art', 'Enquadramento', 0.74), F.img(i, 'icon', 'Ícone pequeno (opcional)', 'icon')),
@@ -2443,11 +2703,11 @@ window.LC = window.LC || {};
         row: k => { k.effects = k.effects || []; return [h('div', { class: 'grid2' }, F.text(k, 'name', 'Nome'), F.select(k, 'kind', 'Tipo', LC.SKILL_KINDS)),
           h('div', { class: 'grid2' }, F.select(k, 'sin', 'Pecado', [['', '—'], ...LC.SINS]), F.select(k, 'dmg', 'Dano', [['', '—'], ...LC.DMG])),
           h('div', { class: 'grid4' }, F.text(k, 'power', 'Poder'), F.text(k, 'coin', 'Moeda'), F.text(k, 'coins', 'Nº moedas'), F.text(k, 'cost', 'Custo')),
-          F.text(k, 'cond', 'Condição'), F.area(k, 'desc', 'Descrição', 3), h('div', { class: 'fld' }, h('span', {}, 'Efeitos da habilidade'), effRows(k.effects))]; }
+          tierRange(k), F.text(k, 'cond', 'Condição'), F.area(k, 'desc', 'Descrição', 3), h('div', { class: 'fld' }, h('span', {}, 'Efeitos da habilidade'), effRows(k.effects))]; }
       })),
       sec('Passivas', sub(i.passives, {
         add: 'Passiva', make: () => ({ name: 'Nova passiva', cond: '', desc: '', effects: [] }), label: k => k.name || 'Passiva',
-        row: k => { k.effects = k.effects || []; return [F.text(k, 'name', 'Nome'), F.text(k, 'cond', 'Condição'), F.area(k, 'desc', 'Descrição', 3), h('div', { class: 'fld' }, h('span', {}, 'Efeitos da passiva'), effRows(k.effects))]; }
+        row: k => { k.effects = k.effects || []; return [F.text(k, 'name', 'Nome'), tierRange(k), F.text(k, 'cond', 'Condição'), F.area(k, 'desc', 'Descrição', 3), h('div', { class: 'fld' }, h('span', {}, 'Efeitos da passiva'), effRows(k.effects))]; }
       })),
       sec('Informações extras', F.area(i, 'info', 'Texto livre', 3), sub(i.extra, { add: 'Linha', make: () => ({ k: '', v: '' }), label: a => a.k || 'Linha', row: a => h('div', { class: 'grid2' }, F.text(a, 'k', 'Título'), F.text(a, 'v', 'Texto')) }))];
   }
@@ -2528,6 +2788,11 @@ window.LC = window.LC || {};
         sec('Ícones (suas próprias imagens)', note('Suba aqui os ícones que quiser (PNG/WebP com fundo transparente fica melhor). Vazio = ícone desenhado padrão.'),
           h('div', { class: 'grid2' }, ...[['lunacy', 'Lunacy'], ['tickets', 'Ticket de extração'], ['res2', 'Módulo'], ['enk', 'Enkephalin'], ['news', 'Botão notícias'], ['mail', 'Botão caixa'], ['settings', 'Botão config'], ['window', 'Nav: janela'], ['sinners', 'Nav: pecadores'], ['drive', 'Nav: drive'], ['extract', 'Nav: extração'], ['dispense', 'Nav: dispensa']].map(([k, l]) => (k === 'tickets' || k === 'res2') ? h('div', {}, F.img(c.icons, k, l, 'icon'), h('div', { class: 'row' }, h('span', { class: 'note' }, 'Prontos:'), ...['enk-box', 'enk-module'].map(n => h('button', { type: 'button', class: 'mb ghost', title: n, onclick: () => { c.icons[k] = LC_ASSETS[n]; LC.buildPanel(); touch(); } }, h('img', { src: LC_ASSETS[n], style: { height: '22px' } }))), ...[1, 2, 3, 4].map(n => h('button', { type: 'button', class: 'mb ghost', title: 'Ticket de treino ' + n, onclick: () => { c.icons[k] = LC_ASSETS['ticket-' + n]; LC.buildPanel(); touch(); } }, h('img', { src: LC_ASSETS['ticket-' + n], style: { height: '22px', imageRendering: 'auto' } }))))) : F.img(c.icons, k, l, 'icon')))),
         sec('Shards: quando alguém sorteia ID/EGO que é de OUTRO jogador', note('Esse item não vai para o dono nem para quem sorteou: vira shard de quem sorteou. Se existir uma moeda marcada como "Shard do jogador X" (aba Moedas), o shard vem dessa moeda; senão cai no shard genérico. Quantos shards por raridade:'), h('div', { class: 'grid3' }, F.num(c.shards, 1, 'Shards · 0'), F.num(c.shards, 2, 'Shards · 00'), F.num(c.shards, 3, 'Shards · 000'))),
+        sec('Nível, XP e enlace', note('O jogador usa Tickets de Treino (I a IV) para subir o nível de um ID, e shards + Fio de Enlace para enlaçar. O nível máximo pode ser aumentado quando quiser.'),
+          h('div', { class: 'grid2' }, F.num(c.prog, 'maxLevel', 'Nível máximo', 1), F.num(c.prog, 'xpPerLevel', 'XP para cada nível', 1)),
+          h('div', { class: 'grid4' }, F.num(c.prog, 'x1', 'XP do ticket I'), F.num(c.prog, 'x2', 'XP do ticket II'), F.num(c.prog, 'x3', 'XP do ticket III'), F.num(c.prog, 'x4', 'XP do ticket IV')),
+          h('div', { class: 'grid3' }, F.num(c.prog, 'r2', 'Fios para enlace II'), F.num(c.prog, 'r3', 'Fios para enlace III'), F.num(c.prog, 'r4', 'Fios para enlace IV')),
+          h('div', { class: 'grid3' }, F.num(c.prog, 'c2', 'Shards para enlace II'), F.num(c.prog, 'c3', 'Shards para enlace III'), F.num(c.prog, 'c4', 'Shards para enlace IV'))),
         sec('Carteira inicial dos jogadores', h('div', { class: 'grid4' }, ...LC.curs().map(x => F.num(c.start, x.id, x.name))),
           note('Vale para quem abrir a campanha pela primeira vez. Para dar mais depois, use Caixa de entrada (anexos), Dispensa ou Códigos.'))
       ];
@@ -2543,7 +2808,7 @@ window.LC = window.LC || {};
     }],
     players: ['Jogadores', () => {
       const c = LC.S.camp;
-      return [note('Cada jogador aparece como um símbolo nas laterais da TV (“?” enquanto não houver imagem). Marque quais pecadores cada um possui: os outros aparecem bloqueados (“?”) só para ele.'),
+      return [giveBox(), note('Cada jogador aparece como um símbolo nas laterais da TV (“?” enquanto não houver imagem). Marque quais pecadores cada um possui: os outros aparecem bloqueados (“?”) só para ele.'),
       list(c.players, {
         title: p => p.name, max: 20, addLabel: 'Novo jogador', make: () => ({ id: LC.uid('p'), name: 'Jogador ' + (c.players.length + 1), symbol: '', level: 1, sinners: [] }),
         body: p => [F.text(p, 'name', 'Nome'), F.img(p, 'symbol', 'Símbolo', 'icon'), F.frame(p, 'symbol', 'symArt', 'Enquadramento do símbolo', 1), F.num(p, 'level', 'Nível', 1), note('Banner que aparece na TV quando alguém clica no símbolo deste jogador.'), F.img(p, 'banner', 'Banner do jogador', 'banner'), F.frame(p, 'banner', 'art', 'Enquadramento do banner', 1.84),
@@ -2687,6 +2952,7 @@ window.LC = window.LC || {};
           h('button', { type: 'button', class: 'mb ghost', onclick: async () => { if (!confirm('Gerar um novo código? O antigo deixa de funcionar para novos jogadores (quem já entrou continua).')) return; S.code = await LC.net.newCode(c.id); LC.buildPanel(); } }, 'Gerar novo código')));
       return [
         sec('Convidar jogadores', note('Mande o código abaixo. Cada jogador abre o site, cria a própria conta (usuário e senha) e clica em “Entrar com código”. Os personagens são dados NA ORDEM de entrada: o 1º que entrar fica com o personagem 1 (o mestre não conta), o 2º com o personagem 2, e assim por diante. Tudo o que você edita aparece para eles sozinho, sem enviar arquivo.'), codeBox),
+        giveBox(),
         sec(`Jogadores na campanha (${(S.members || []).length})`, ...(mem.length ? mem : [note('Ninguém entrou ainda.')])),
         sec('Ferramentas de teste (só para você)', note('Mexem só na sua pré-visualização, não nas contas dos jogadores. Para dar algo a um jogador, use a aba Caixa e escolha o destinatário.'), h('div', { class: 'row' }, give('lunacy', 1000), give('tickets', 10), give('res2', 10), give('enk', 50)),
           h('button', { type: 'button', class: 'mb ghost', onclick: () => { if (confirm('Zerar carteira, inventário e leituras do TESTE do mestre?')) { localStorage.removeItem(LC.stateKey()); const pid = st.playerId; LC.loadState(); LC.S.st.playerId = pid; LC.saveState(); touch(); } } }, 'Zerar progresso de teste')),
@@ -2768,6 +3034,6 @@ window.LC = window.LC || {};
 
 </script>
 <button id="mute" type="button" aria-label="Som" title="Ligar/desligar o som">🔊</button>
-<div id="ver">versão 2026-12-27 i (arquivo único)</div>
+<div id="ver">versão 2026-12-27 j (arquivo único)</div>
 </body>
 </html>
