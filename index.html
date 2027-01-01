@@ -827,6 +827,59 @@ body.panel-open #viewport { right: 560px; }
 .ef-on { color: #f2c14e; } .ef-x { color: #cdb184; }
 .ef-pre { margin-top: 6px; padding: 8px 10px; background: #0d0805; border: 1px dashed #5b4630; border-radius: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
 
+/* ====== fases em tela cheia e combate ====== */
+.fs { position: fixed; inset: 0; z-index: 200; background: #050302; overflow: hidden; color: #eadfca; }
+.fs-st { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: center; overflow: hidden; background: #0c0807; user-select: none; }
+.fs button { cursor: pointer; font: inherit; color: inherit; background: #241709; border: 2px solid #6b5236; border-radius: 6px; padding: 6px 14px; }
+.fs button:disabled { opacity: .45; cursor: default; }
+.fs-back { position: absolute; left: 16px; top: 14px; z-index: 20; font-size: 22px !important; }
+.fs-fs { position: absolute; left: 130px; top: 14px; z-index: 20; font-size: 22px !important; }
+.fs-title { position: absolute; left: 24px; top: 68px; pointer-events: none; text-shadow: 0 3px 0 #000, 0 0 14px #000; } .fs-title small { display: block; font-size: 20px; } .fs-title b { font: normal 56px var(--fh); color: #fff; }
+.fs-toast { position: absolute; left: 50%; bottom: 220px; transform: translateX(-50%); background: #000d; border: 2px solid #c9a15a; padding: 8px 20px; border-radius: 6px; z-index: 60; font-size: 22px; }
+.ph-full, .war-bg { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 45% 40%, #2a1710, #0c0807 70%); } .war-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.fs .pin { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; padding: 0; text-align: center; z-index: 5; touch-action: none; }
+.pin i { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto; font-style: normal; font-size: 36px; color: #e8b04a; background: #160d07; border: 4px solid #a8451f; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 14px #000; } .pin img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.pin em { font: normal 22px var(--fh); color: #fff; text-shadow: 0 2px 0 #000, 0 0 8px #000; white-space: nowrap; } .pin.war i { border-color: #d7372b; } .pin.done i { border-color: #4aa860; } .pin.sel i { box-shadow: 0 0 24px #ffd04a; border-color: #ffd04a; }
+.fs-tools { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 10px; align-items: center; z-index: 10; font-size: 20px; } .fs-tools span { color: #b79a68; text-shadow: 0 2px 0 #000; }
+.pin-card { position: absolute; right: 0; top: 0; bottom: 0; width: 420px; padding: 70px 22px 20px; background: linear-gradient(90deg, #0b0705e8, #0b0705); border-left: 3px solid #6b5236; overflow: auto; display: flex; flex-direction: column; gap: 12px; z-index: 12; font-size: 20px; }
+.pin-card .x { position: absolute; right: 16px; top: 70px; z-index: 2; } .pin-card h3 { font: normal 40px var(--fh); color: #ffd04a; } .pin-card label { display: flex; flex-direction: column; gap: 4px; } .pin-card label.ck { flex-direction: row; align-items: center; }
+.pin-card input:not([type=checkbox]), .pin-card textarea { background: #0a0705; color: #fff; border: 2px solid #6b5236; border-radius: 5px; padding: 8px; font: inherit; } .pin-card .row { display: flex; flex-wrap: wrap; gap: 8px; } .pin-card .go { background: #7c1d13; font-size: 26px; } .fs .dang { border-color: #d7372b; color: #ff9a8e; } .pin-card .old { border-left: 3px solid #6b5236; padding-left: 10px; }
+.cfg-body { position: absolute; left: 250px; right: 250px; top: 70px; bottom: 20px; overflow: auto; user-select: text; font-size: 17px; } .cfg-body input, .cfg-body select, .cfg-body textarea { background: #0a0705; color: #fff; border: 1px solid #6b5236; border-radius: 4px; padding: 7px; font: inherit; max-width: 100%; }
+.war-wait, .war-setup { position: absolute; inset: 90px 300px 40px; font-size: 22px; } .war-wait { display: grid; place-content: center; } .war-wait b { font: normal 40px var(--fh); }
+.war-setup { overflow: auto; display: flex; flex-direction: column; gap: 14px; } .war-setup h2 { font: normal 52px var(--fh); color: #ffd04a; } .su { display: grid; grid-template-columns: 220px 1fr 340px; gap: 12px; align-items: center; } .su.off { opacity: .5; } .su select { background: #0a0705; color: #fff; border: 2px solid #6b5236; padding: 8px; font: inherit; } .war-setup .row { display: flex; gap: 12px; }
+.fs .go { background: linear-gradient(#a8291b, #5c130c); border-color: #ffb04a; font: normal 30px var(--fh); color: #fff; padding: 12px 30px; }
+.war-top { position: absolute; left: 220px; top: 12px; display: flex; gap: 14px; align-items: center; z-index: 10; } .war-top b { font: normal 40px var(--fh); color: #ffd04a; text-shadow: 0 3px 0 #000; }
+.war-order { position: absolute; left: 14px; top: 70px; width: 230px; display: flex; flex-direction: column; gap: 4px; z-index: 8; font-size: 17px; max-height: 470px; overflow: auto; } .war-order button { display: flex; gap: 8px; text-align: left; padding: 4px 8px; font-size: 17px; } .war-order i { font-style: normal; color: #ffd04a; } .war-order em { margin-left: auto; font-style: normal; } .war-order button.can { border-color: #ffd04a; }
+.war-field { position: absolute; left: 260px; right: 120px; top: 70px; height: 470px; display: flex; justify-content: space-between; align-items: center; } .war-field .side { position: static; width: auto; display: flex; gap: 16px; align-items: flex-end; } .war-field .side.a { flex-direction: row-reverse; }
+.un { position: relative; width: 170px; text-align: center; transition: transform .25s; } .un-sp { height: 250px; display: flex; align-items: flex-end; justify-content: center; } .un-sp img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px #000); } .un-sp i { font: normal 100px var(--fh); font-style: normal; color: #6b5236; }
+.un-bar { height: 10px; background: #2a0d09; border: 2px solid #000; } .un-bar i { display: block; height: 100%; background: linear-gradient(#ff5a3c, #a81d10); transition: width .35s; }
+.un-n { display: flex; justify-content: center; gap: 8px; font-size: 17px; text-shadow: 0 2px 0 #000; } .un-n .hpn { font-size: 24px; color: #ff9a7a; } .un-name { font: normal 20px var(--fh); color: #fff; text-shadow: 0 2px 0 #000; }
+.un-st { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 22px; font-size: 13px; } .un-st span { background: #000c; border: 1px solid #c9a15a; border-radius: 3px; padding: 0 5px; }
+.un.now { transform: scale(1.12) translateY(-10px); z-index: 4; } .un.a.now { transform: translateX(40px) scale(1.12); } .un.f.now { transform: translateX(-40px) scale(1.12); } .un.dead { opacity: .25; filter: grayscale(1); } .un.stag .un-sp { transform: rotate(-7deg); filter: sepia(1) hue-rotate(-20deg); } .un.hit .un-sp { animation: shake .35s; }
+.coins { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; align-items: center; white-space: nowrap; z-index: 6; } .coins i { width: 30px; height: 30px; border-radius: 50%; animation: flip .35s; } .coins i.h { background: radial-gradient(circle, #fff3b0, #e0a31f 60%, #8a5a08); box-shadow: 0 0 14px #ffc93c; } .coins i.t { background: radial-gradient(circle, #8d8a84, #4b4844 70%); border: 2px solid #222; } .coins b { font: normal 46px var(--fh); color: #ffd04a; -webkit-text-stroke: 1px #000; margin-left: 6px; }
+@keyframes flip { from { transform: rotateY(180deg) translateY(-14px); } }
+.float { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); font: normal 40px var(--fh); color: #fff; text-shadow: 0 3px 0 #000, 0 0 10px #d7372b; white-space: nowrap; animation: rise 1.1s forwards; z-index: 9; } .float.fx { font-size: 24px; color: #ffe2a0; text-shadow: 0 2px 0 #000; top: 130px; } .float.crit { color: #ffd04a; font-size: 48px; }
+@keyframes rise { to { transform: translate(-50%, -60px); opacity: 0; } }
+.war-sin { position: absolute; right: 12px; top: 80px; display: flex; flex-direction: column; gap: 6px; } .war-sin div { display: flex; align-items: center; gap: 8px; width: 92px; padding: 3px 8px; background: #000b; border: 2px solid var(--c); border-radius: 22px; opacity: .6; } .war-sin div.has { opacity: 1; box-shadow: 0 0 10px var(--c); } .war-sin img { height: 32px; } .war-sin b { font: normal 28px var(--fh); }
+.war-log { position: absolute; left: 260px; right: 120px; top: 538px; text-align: center; font-size: 22px; text-shadow: 0 2px 0 #000; pointer-events: none; }
+.war-dash { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; display: flex; justify-content: center; align-items: flex-start; gap: 18px; padding: 12px; background: linear-gradient(#150d08ee, #070403); border-top: 4px solid #8a6a3a; overflow: auto; }
+.war-dash .col { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 150px; } .war-dash .col.off { opacity: .45; } .war-dash .col > em { font-style: normal; color: #b79a68; } .war-dash em.ok { color: #7fe08c; } .war-dash em.warn { color: #ff8a70; }
+.fs .por { width: 78px; height: 78px; border-radius: 50%; padding: 0; overflow: hidden; border: 4px solid #c9a15a; background: #1a1009; flex: none; } .por img { width: 100%; height: 100%; object-fit: cover; } .col.mine .por { box-shadow: 0 0 18px #ffc93c; }
+.act { display: flex; flex-direction: column; align-items: center; gap: 3px; } .opts { display: flex; flex-direction: column-reverse; gap: 4px; align-items: center; } .col.foe .opts { flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: 340px; }
+.col.mine { flex-direction: column; } .col.mine .act { flex-direction: column; } .col.mine .opts { flex-direction: row; }
+.fs .hex { position: relative; width: 104px; height: 112px; padding: 8px 4px; border: 0; background: var(--c); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #fff; text-shadow: 0 1px 2px #000, 0 0 4px #000; transition: transform .15s, filter .15s; }
+.hex span img { height: 26px; } .hex b { font: normal 18px var(--fh); } .hex em { font-style: normal; font-size: 17px; } .hex small { font-size: 12px; max-width: 94px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fs .hex.on { transform: translateY(-8px) scale(1.12); filter: drop-shadow(0 0 10px #ffe27a) brightness(1.25); z-index: 2; } .fs .hex.dim { filter: grayscale(.85) brightness(.55); transform: scale(.92); } .fs .hex.sm { width: 84px; height: 92px; }
+.fs .tg { font-size: 14px; padding: 2px 8px; max-width: 170px; } .fs .tg.wait { border-color: #ffd04a; box-shadow: 0 0 10px #ffd04a; }
+.go-box { display: flex; flex-direction: column; gap: 6px; align-items: center; align-self: center; font-size: 15px; max-width: 250px; text-align: center; } .fs .go.done { background: #24522b; } .go small { font-size: 14px; }
+.war-end { position: absolute; left: 0; right: 0; bottom: 60px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; } .war-end b { font: normal 110px var(--fh); color: #ffd04a; text-shadow: 0 6px 0 #000; } .war-end.lose b { color: #ff5a3c; }
+.stg { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding: 10px 30px; } .stg-h { display: flex; justify-content: space-between; align-items: center; } .stg-h b { font: normal 46px var(--fh); color: #ffd04a; }
+.stg-g { flex: 1; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); grid-auto-rows: 210px; gap: 18px; }
+.stg-c { position: relative; overflow: hidden; border: 4px solid #8a6a3a; border-radius: 10px; background: #1a1009; cursor: pointer; text-align: left; color: #fff; padding: 0; } .stg-c .art { position: absolute; inset: 0; } .stg-c > i { position: absolute; left: 12px; top: 8px; font: normal 34px var(--fh); font-style: normal; text-shadow: 0 3px 0 #000; z-index: 1; } .stg-c > span { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; background: linear-gradient(transparent, #000e 45%); z-index: 1; } .stg-c b { display: block; font: normal 34px var(--fh); } .stg-c small { font-size: 16px; color: #e9d3a3; } .stg-c:hover { border-color: #ffd04a; } .stg-c.ghost { opacity: .55; }
+body.fs-on #masterbtn, body.fs-on #syncbadge { visibility: hidden; }
+.acts-r { display: flex; gap: 14px; align-items: flex-start; }
+.fs .acts-r.n2 .hex, .fs .acts-r.n3 .hex { width: 80px; height: 90px; } .acts-r.n2 .hex small, .acts-r.n3 .hex small { max-width: 70px; } .fs .acts-r.n3 .hex { width: 68px; height: 80px; } .acts-r.n3 .opts { gap: 2px; }
+
 </style>
 </head>
 <body>
@@ -942,7 +995,14 @@ window.LC = window.LC || {};
   LC.bg = v => v ? `background-image:url('${LC.url(v)}')` : '';
 
   const KINDS = { banner: [1600, 'jpeg', .86], card: [900, 'jpeg', .86], bg: [1920, 'jpeg', .8], icon: [320, 'webp', .9], art: [900, 'webp', .88] };
-  LC.fileToDataURL = (file, kind = 'art') => new Promise((res, rej) => {
+  LC.fileToDataURL = async (file, kind = 'art') => {
+    /* na nuvem, o arquivo original vai inteiro para o armazenamento; no modo demonstração, fica inteiro até 4 MB */
+    if (LC.S.camp && LC.S.camp.id && !LC.net.demo && LC.S.mode === 'master') {
+      try { return await LC.net.uploadMedia(file, LC.S.camp.id); } catch (e) { console.error(e); LC.toast && LC.toast('Não consegui enviar o original; usando versão reduzida.'); }
+    } else if (LC.net.demo && file.size <= 4 * 1024 * 1024) return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error('leitura falhou')); r.readAsDataURL(file); });
+    return shrink(file, kind);
+  };
+  const shrink = (file, kind) => new Promise((res, rej) => {
     const [max, fmt, q] = KINDS[kind] || KINDS.art;
     const img = new Image(); const u = URL.createObjectURL(file);
     img.onload = () => {
@@ -1240,6 +1300,7 @@ window.LC = window.LC || {};
 
   /* Modos do Drive: o jogador só vê os marcadores já concluídos e o primeiro em aberto (fases até a atual) */
   E.visModes = modes => (modes || []).filter(m => m.visible !== false).map(m => {
+    m = { ...m, markers: (m.markers || []).map(({ combat, ...k }) => k) };
     const out = []; for (const mk of (m.markers || [])) {
       if (mk.done) { out.push(mk); continue; }
       out.push({ ...mk, phases: (mk.phases || []).slice(0, (+mk.cur || 0) + 1) }); break;
@@ -1414,6 +1475,24 @@ window.LC = window.LC || {};
     }),
     async members(id) { const all = await kv.get('members:' + id, {}); return Object.entries(all).map(([uid, m]) => ({ uid, name: m.name, slot: m.slot, st: m.state })); },
     removeMember: (id, uid) => lq(async () => { const all = await kv.get('members:' + id, {}); delete all[uid]; await kv.set('members:' + id, all); }),
+    combatGet: (id, f) => lq(async () => {
+      const c = (await kv.get('fights:' + id, {}))[f]; if (!c) return null;
+      const camp = (await kv.get('camps', {}))[id], me = (await kv.get('members:' + id, {}))[N.user.uid];
+      const who = camp && camp.owner === N.user.uid ? 'master' : me && me.slot, st = c.state, cur = {};
+      for (const [k, p] of Object.entries(c.picks)) if (p.turn === st.turn) cur[k] = p;
+      const locked = st.phase === 'pick' && [...(st.need || []), 'master'].every(k => cur[k] && cur[k].done);
+      return LC.clone({ state: st, ver: c.ver, who, locked, mine: cur[who] || null, ready: Object.fromEntries(Object.entries(cur).map(([k, p]) => [k, p.done])), picks: locked ? Object.fromEntries(Object.entries(cur).map(([k, p]) => [k, p.pick])) : null });
+    }),
+    combatPick: (id, f, turn, pick, done) => lq(async () => {
+      const all = await kv.get('fights:' + id, {}), c = all[f], camp = (await kv.get('camps', {}))[id], me = (await kv.get('members:' + id, {}))[N.user.uid];
+      if (!c || c.state.turn !== turn) fail('O turno já mudou.');
+      c.picks[camp.owner === N.user.uid ? 'master' : me.slot] = { turn, pick: LC.clone(pick), done }; await kv.set('fights:' + id, all);
+    }),
+    combatSave: (id, f, state) => lq(async () => {
+      const all = await kv.get('fights:' + id, {});
+      if (!state) delete all[f]; else { const old = all[f]; all[f] = { state: LC.clone(state), ver: (old ? old.ver : 0) + 1, picks: old && !(state.turn === 1 && state.phase === 'pick') ? old.picks : {} }; }
+      await kv.set('fights:' + id, all);
+    }),
     newCode: id => lq(async () => { const camps = await kv.get('camps', {}); let code; do { code = mkCode(); } while (Object.values(camps).some(c => c.code === code)); camps[id].code = code; await kv.set('camps', camps); return code; })
   };
 
@@ -1513,6 +1592,9 @@ window.LC = window.LC || {};
     giveXp: (id, xp) => rpc('give_xp', { p_cid: id, p_xp: xp }),
     giveAll: (id, cur, v) => rpc('give_all', { p_cid: id, p_cur: cur, p_n: v }),
     async removeMember(id, uid) { ok(await sb.from('members').delete().eq('campaign_id', id).eq('user_id', uid)); },
+    combatGet: (id, f) => rpc('combat_get', { p_cid: id, p_fight: f }),
+    combatPick: (id, f, turn, pick, done) => rpc('combat_pick', { p_cid: id, p_fight: f, p_turn: turn, p_pick: pick, p_done: done }),
+    combatSave: (id, f, state) => rpc('combat_save', { p_cid: id, p_fight: f, p_state: state }),
     newCode: id => rpc('new_code', { p_cid: id })
   };
 
@@ -1935,7 +2017,7 @@ window.LC = window.LC || {};
     switch (S.page) {
       case 'sinners': return sinnersPage();
       case 'news': return docsPage('news', S.camp.news);
-      case 'drive': return drivePage();
+      case 'drive': return LC.stagesPage ? LC.stagesPage(shell) : drivePage();
       case 'mail': return mailPage();
       case 'extract': return extractPage();
       case 'dispense': return dispensePage();
@@ -1947,7 +2029,7 @@ window.LC = window.LC || {};
   /* ---------- Pecadores / Acervo / Recursos ---------- */
   const DMGN = Object.fromEntries(LC.DMG), SINN = Object.fromEntries(LC.SINS);
   const RES_LV = [['fatal', 'Fatal'], ['weak', 'Fraca'], ['normal', 'Normal'], ['resist', 'Resistente'], ['immune', 'Imune']];
-  LC.RES_LV = RES_LV; LC.SKILL_KINDS = [['s1', 'Habilidade 1'], ['s2', 'Habilidade 2'], ['s3', 'Habilidade 3'], ['def', 'Defesa'], ['ctr', 'Contra-ataque'], ['oth', 'Outra']];
+  LC.RES_LV = RES_LV; LC.SKILL_KINDS = [['s1', 'Habilidade 1'], ['s2', 'Habilidade 2'], ['s3', 'Habilidade 3'], ['def', 'Guarda (defesa)'], ['evade', 'Esquiva'], ['ctr', 'Contra-ataque'], ['oth', 'Outra']];
   LC.EFF_KINDS = [['buff', 'Benéfico'], ['debuff', 'Prejudicial'], ['neutral', 'Neutro']];
   const effOf = id => (LC.S.camp.effects || []).find(x => x.id === id);
   const effChip = (id, extra = '', fallback = '') => { const e = effOf(id); if (!e) return fallback ? `<span class="eff neutral">${esc(fallback)}${extra}</span>` : ''; return `<span class="eff ${esc(e.kind || 'neutral')}" title="${esc(e.desc || e.name)}">${e.icon ? `<img src="${LC.url(e.icon)}" alt="">` : '<i></i>'}<b>${esc(e.name)}</b>${extra}</span>`; };
@@ -2496,7 +2578,7 @@ window.LC = window.LC || {};
 
   /* ---- entrar numa campanha ---- */
   let unWatch = [];
-  LC.leaveWatch = () => { unWatch.forEach(f => { try { f(); } catch { } }); unWatch = []; };
+  LC.leaveWatch = () => { LC.closeLayers && LC.closeLayers(); unWatch.forEach(f => { try { f(); } catch { } }); unWatch = []; };
   LC.leave = async () => { if (LC.S.mode === 'player') await LC.flushState(); LC.S.mode = 'player'; LC.screenHome(); };
   const every = (ms, fn) => { const t = setInterval(() => fn().catch(() => { }), ms); unWatch.push(() => clearInterval(t)); };
 
@@ -2557,6 +2639,511 @@ window.LC = window.LC || {};
   };
   LC.home = () => LC.leave();
   document.addEventListener('DOMContentLoaded', () => LC.boot());
+})(window.LC);
+
+</script>
+<script>
+/* ====== Regras do combate (puras: sem tela). O navegador do mestre resolve o turno. ====== */
+(function (LC) {
+  const F = {}; LC.fight = F;
+  const rnd = () => Math.random();
+  const num = (v, d = 0) => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? d : n; };
+  const range = v => { const m = String(v ?? '').match(/(\d+)\s*[-–a]\s*(\d+)/); if (m) return [+m[1], +m[2]]; const n = num(v, 0); return n ? [n, n] : [2, 6]; };
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const uid = () => Math.random().toString(36).slice(2, 8);
+  F.isDef = k => ['def', 'evade', 'ctr'].includes(k.kind);
+  const BASIC = { id: 'basic', name: 'Golpe', kind: 's1', power: 4, coin: 3, coins: 1, dmg: 'blunt', sin: '', effects: [] };
+  const GUARD = { id: 'guard', name: 'Guarda', kind: 'def', power: 4, coin: 3, coins: 1, effects: [] };
+  const RESV = { fatal: 2, weak: 1.5, normal: 1, resist: .75, immune: .5 };
+
+  const skill = k => ({ id: k.id || uid(), name: k.name || 'Habilidade', kind: k.kind || 's1', sin: k.sin || '', dmg: k.dmg || '', power: num(k.power), coin: num(k.coin), coins: Math.max(1, Math.min(8, Math.round(num(k.coins, 1)))), off: num(k.off), weight: Math.max(1, num(k.weight, 1)), desc: k.desc || '', effects: (k.effects || []).map(e => ({ ...e })), icon: k.icon || '' });
+  F.unit = o => {
+    const skills = (o.skills || []).map(skill), atk = skills.filter(k => !F.isDef(k)), def = skills.filter(F.isDef);
+    const hp = Math.max(1, Math.round(num(o.hp, 100)));
+    return { key: o.key, side: o.side, name: o.name || '?', icon: o.icon || '', img: o.img || '', hp, max: hp, sp: 0, shield: 0, spd: range(o.speed), speed: 0, lv: num(o.lv, 1), defL: num(o.def), stagger: num(o.stagger, 30), staggered: 0,
+      resist: o.resist || [], actions: Math.max(1, Math.min(3, num(o.actions, 1))), atk: atk.length ? atk : [skill(BASIC)], def: def.length ? def : [skill(GUARD)], passives: (o.passives || []).map(p => ({ name: p.name, effects: p.effects || [] })), st: {} };
+  };
+  /* bolsa do Limbus: três S1, duas S2, uma S3 (repetições de habilidade sem categoria contam como S1) */
+  const bag = u => {
+    const of = k => u.atk.filter(s => s.kind === k), b = [];
+    for (const [k, n] of [['s1', 3], ['s2', 2], ['s3', 1]]) { const l = of(k); if (l.length) for (let i = 0; i < n; i++) b.push(l[i % l.length].id); }
+    u.atk.filter(s => !['s1', 's2', 's3'].includes(s.kind)).forEach(s => b.push(s.id));
+    return shuffle(b);
+  };
+  const draw = u => { if (!u.bag || !u.bag.length) u.bag = bag(u); return u.bag.pop(); };
+  const fillHands = s => s.allies.forEach(u => { u.hand = u.hand || []; for (let a = 0; a < s.cfg.actions; a++) { u.hand[a] = u.hand[a] || []; while (u.hand[a].length < s.cfg.options) u.hand[a].push(draw(u)); u.hand[a].length = s.cfg.options; } });
+  const rollSpeed = s => [...s.allies, ...s.foes].forEach(u => { u.speed = Math.max(1, u.spd[0] + Math.floor(rnd() * (u.spd[1] - u.spd[0] + 1)) + stat(u, 'haste') - stat(u, 'bind')); });
+
+  F.create = (cfg, allies, foes) => {
+    const s = { id: uid(), turn: 1, phase: 'pick', cfg: { type: cfg.type === 'target' ? 'target' : 'chain', options: Math.max(1, Math.min(3, +cfg.options || 2)), actions: Math.max(1, Math.min(3, +cfg.actions || 1)) }, allies: allies.map(F.unit), foes: foes.map(F.unit), res: {}, log: [], result: '' };
+    s.allies.forEach(u => { u.actions = s.cfg.actions; }); rollSpeed(s); fillHands(s); return s;
+  };
+
+  /* ---------- efeitos ---------- */
+  const stat = (u, k) => (u.st[k] && u.st[k].pot) || 0;
+  const DOT = ['burn', 'bleed', 'tremor', 'rupture', 'sinking', 'poise', 'charge'];
+  const TRIG = { 'Ao usar': 'use', 'Início do combate': 'combat', 'Ao acertar': 'hit', 'Cara ao acertar': 'heads', 'Coroa ao acertar': 'tails', 'Ao vencer o confronto': 'win', 'Ao perder o confronto': 'lose', 'Depois do ataque': 'after', 'Ao matar': 'kill', 'Ao receber dano': 'hurt', 'Início do turno': 'tstart', 'Fim do turno': 'tend' };
+  const effName = (e, names) => names[e.eff] || (LC.EFF_STD || []).map(x => ['std-' + x[0], x[1]]).find(x => x[0] === e.eff)?.[1] || e.text || 'Efeito';
+  function apply(ctx, e, self, target) {
+    const who = e.who || (['Ganha', 'Cura', 'Consome'].includes(e.act) ? 'em si' : 'no alvo'), mine = self.side === 'a' ? ctx.s.allies : ctx.s.foes, other = self.side === 'a' ? ctx.s.foes : ctx.s.allies, alive = l => l.filter(u => u.hp > 0);
+    const list = who === 'em si' ? [self] : who === 'no alvo' ? [target] : who === 'em 1 aliado' ? shuffle(alive(mine).filter(u => u !== self)).slice(0, 1) : who === 'nos aliados' ? alive(mine) : who === 'nos inimigos' ? alive(other) : who === 'em todos' ? [...alive(mine), ...alive(other)] : [target];
+    const key = String(e.eff || '').replace(/^std-/, ''), v = num(e.val, 0), sign = ['Perde', 'Consome', 'Reduz'].includes(e.act) ? -1 : 1;
+    for (const u of list.filter(Boolean)) {
+      if (u.hp <= 0) continue;
+      if (e.act === 'Cura') { u.hp = Math.min(u.max, u.hp + v); ctx.ev({ t: 'fx', u: u.key, txt: `+${v} Vida`, hp: u.hp }); continue; }
+      if (e.act === 'Causa' && !e.eff) { hurt(ctx, u, v, 'Dano'); continue; }
+      if (!e.eff) continue;
+      const cur = u.st[key] || { pot: 0, count: 0, name: effName(e, ctx.names), ttl: 0 };
+      if (DOT.includes(key) || !(LC.EFF_STD || []).some(x => x[0] === key)) {
+        const c = num(e.count, 0);
+        cur.pot = Math.max(0, Math.min(99, cur.pot + sign * v)); cur.count = Math.max(0, Math.min(99, cur.count + sign * (c || (v ? 0 : 1))));
+        if (sign > 0) { if (!cur.pot) cur.pot = 1; if (!cur.count) cur.count = 1; }
+      } else { cur.pot = Math.max(0, cur.pot + sign * (v || 1)); cur.count = 0; cur.ttl = 1 + Math.max(1, num(e.turns, 1)); }
+      if (cur.pot <= 0 || (DOT.includes(key) && cur.count <= 0)) delete u.st[key]; else u.st[key] = cur;
+      ctx.ev({ t: 'fx', u: u.key, txt: `${sign > 0 ? '+' : '−'}${cur.name}`, st: JSON.parse(JSON.stringify(u.st)) });
+    }
+  }
+  /* dispara os efeitos de um gatilho; coin = número da moeda (1..n) ou 0 */
+  const fire = (ctx, sk, trig, self, target, coin = 0) => {
+    const run = (e, isSkill) => {
+      const on = TRIG[e.on] || (isSkill ? (e.coinN ? 'hit' : 'use') : 'tstart');
+      if (on !== trig) return;
+      const c = e.coinN ? +String(e.coinN).replace(/\D/g, '') : 0; if (c && c !== coin) return;
+      apply(ctx, e, self, target);
+    };
+    if (sk) (sk.effects || []).forEach(e => run(e, true));
+    (self.passives || []).forEach(p => p.effects.forEach(e => run(e, false)));
+  };
+  const spend = (u, k) => { const x = u.st[k]; if (x && --x.count <= 0) delete u.st[k]; };
+
+  function hurt(ctx, u, dmg, label, extra = {}) {
+    if (u.hp <= 0) return 0;
+    dmg = Math.max(0, Math.floor(dmg)); const ab = Math.min(u.shield, dmg); u.shield -= ab; const d = dmg - ab;
+    u.hp = Math.max(0, u.hp - d);
+    ctx.ev({ t: 'dmg', u: u.key, n: d, block: ab, label, hp: u.hp, shield: u.shield, ...extra });
+    if (u.hp > 0 && !u.staggered && !u.broke && u.hp <= u.max * u.stagger / 100) { u.staggered = 2; u.broke = 1; ctx.ev({ t: 'fx', u: u.key, txt: 'ATORDOADO!', stag: 1 }); }
+    if (u.hp <= 0) ctx.ev({ t: 'fx', u: u.key, txt: 'CAIU', dead: 1 });
+    return d;
+  }
+  const flip = u => rnd() * 100 < 50 + u.sp;
+  const sanity = (u, v) => { u.sp = Math.max(-45, Math.min(45, u.sp + v)); };
+  const offL = (ctx, u, sk) => u.lv + sk.off + (ctx.reso[u.key + sk.id] || 0);
+  const resist = (u, sk) => {
+    let m = 0;
+    for (const key of [sk.dmg, sk.sin]) { if (!key) continue; const r = u.resist.find(x => x.dmg === key || x.sin === key); let v = 1; if (r) v = num(String(r.mult || '').replace(/x/i, ''), 0) || RESV[r.level] || 1; if (u.staggered && key === sk.dmg) v = 2; m += v - 1; }
+    return m;
+  };
+  /* joga n moedas de uma habilidade */
+  const toss = (u, n, sk) => Array.from({ length: n }, () => { const h = flip(u); let zero = false; if (u.st.paralyze) { zero = true; if (--u.st.paralyze.pot <= 0) delete u.st.paralyze; } return { h, zero }; });
+  const total = (sk, coins) => Math.max(0, sk.power + coins.reduce((s, c) => s + (c.h && !c.zero ? sk.coin : 0), 0));
+  const clashBonus = (ctx, a, sk, b, bk) => Math.max(0, Math.floor((offL(ctx, a, sk) - offL(ctx, b, bk)) / 3)) + stat(a, 'atkup') - stat(a, 'atkdown');
+
+  function clash(ctx, A, B) {
+    let ca = A.sk.coins, cb = B.sk.coins, n = 0; const rounds = [];
+    while (ca > 0 && cb > 0 && n < 40) {
+      n++; const x = toss(A.u, ca, A.sk), y = toss(B.u, cb, B.sk);
+      const a = total(A.sk, x) + clashBonus(ctx, A.u, A.sk, B.u, B.sk), b = total(B.sk, y) + clashBonus(ctx, B.u, B.sk, A.u, A.sk);
+      if (a > b) cb--; else if (b > a) ca--;
+      rounds.push({ a: x.map(c => +c.h), av: a, b: y.map(c => +c.h), bv: b, al: ca, bl: cb });
+    }
+    ctx.ev({ t: 'clash', a: A.u.key, b: B.u.key, as: A.sk.name, bs: B.sk.name, rounds });
+    const aw = ca > cb || (ca === cb && rnd() < .5), W = aw ? A : B, L = aw ? B : A;
+    sanity(W.u, 10 + Math.floor(n / 2)); if (L.u.side === 'f') sanity(L.u, -5);
+    fire(ctx, W.sk, 'win', W.u, L.u); fire(ctx, L.sk, 'lose', L.u, W.u);
+    return { W, L, coins: (aw ? ca : cb) || 1, n };
+  }
+
+  /* ataque sem oposição (ou depois de vencer o confronto) */
+  function attack(ctx, A, T, ncoins, clashes, counterOk = true) {
+    const u = A.u, sk = A.sk; if (u.hp <= 0 || T.hp <= 0) return;
+    const guard = ctx.defs[T.key]; let ev = guard && guard.sk.kind === 'evade' && !guard.broken ? guard : null;
+    const first = sk.coins - ncoins; let pow = sk.power + stat(u, 'atkup') - stat(u, 'atkdown'); const hits = [];
+    ctx.ev({ t: 'atk', u: u.key, to: T.key, sk: sk.name, sin: sk.sin });
+    for (let i = 0; i < ncoins && u.hp > 0 && T.hp > 0; i++) {
+      const cn = first + i + 1, c = toss(u, 1, sk)[0];
+      if (u.st.bleed) { hurt(ctx, u, stat(u, 'bleed'), 'Sangramento'); spend(u, 'bleed'); if (u.hp <= 0) break; }
+      if (c.h && !c.zero) pow += sk.coin;
+      const p = Math.max(0, pow);
+      if (ev && !ev.broken) {
+        const ec = toss(T, ev.sk.coins, ev.sk), e = total(ev.sk, ec) + Math.max(0, Math.floor((offL(ctx, T, ev.sk) - offL(ctx, u, sk)) / 3));
+        if (e >= p) { ctx.ev({ t: 'fx', u: T.key, txt: `ESQUIVOU (${e} × ${p})`, coin: +c.h }); sanity(T, 3); continue; }
+        ev.broken = 1;
+      }
+      const off = offL(ctx, u, sk), def = T.lv + T.defL + stat(T, 'defup') - stat(T, 'defdown');
+      let mod = resist(T, sk) + (off - def) / (Math.abs(off - def) + 25) + (clashes || 0) * .03 + (stat(T, 'fragile') - stat(T, 'protect')) * .1;
+      let crit = false; if (u.st.poise && rnd() * 100 < stat(u, 'poise') * 5) { crit = true; mod += .2; spend(u, 'poise'); }
+      hurt(ctx, T, p * Math.max(.1, 1 + mod), crit ? 'CRÍTICO' : '', { coin: +c.h, pow: p, from: u.key });
+      if (T.st.rupture) { hurt(ctx, T, stat(T, 'rupture'), 'Ruptura'); spend(T, 'rupture'); }
+      if (T.st.sinking) { if (T.side === 'f') sanity(T, -stat(T, 'sinking')); else sanity(T, -stat(T, 'sinking')); ctx.ev({ t: 'fx', u: T.key, txt: `Naufrágio ${stat(T, 'sinking')}`, sp: T.sp }); spend(T, 'sinking'); }
+      fire(ctx, sk, 'hit', u, T, cn); fire(ctx, sk, c.h ? 'heads' : 'tails', u, T, cn); fire(ctx, null, 'hurt', T, u);
+      if (T.hp <= 0) { sanity(u, 10); fire(ctx, sk, 'kill', u, T); }
+      hits.push(p);
+    }
+    fire(ctx, sk, 'after', u, T);
+    if (counterOk && guard && guard.sk.kind === 'ctr' && !guard.broken && T.hp > 0 && !T.staggered) { guard.broken = 1; ctx.ev({ t: 'fx', u: T.key, txt: 'CONTRA-ATAQUE' }); attack(ctx, { u: T, sk: guard.sk }, u, guard.sk.coins, 0, false); }
+  }
+
+  /* ordem das ações: velocidade (maior primeiro) para os jogadores; proximidade (ordem da lista) para os inimigos */
+  F.foeSlots = s => s.foes.flatMap(f => f.hp > 0 ? Array.from({ length: f.actions }, (_, a) => ({ key: f.key + ':' + a, u: f, a })) : []);
+  F.allySlots = s => { const l = s.allies.filter(u => u.hp > 0).sort((a, b) => b.speed - a.speed), out = []; for (let a = 0; a < s.cfg.actions; a++) l.forEach(u => out.push({ key: u.key + ':' + a, u, a })); return out; };
+
+  /* picks: { <slotDoJogador>: { acts: [{opt, def, target}] }, master: { foes: { 'foeKey:a': {skill, target} } } } */
+  F.resolve = (state, picks, names = {}) => {
+    const s = JSON.parse(JSON.stringify(state)), log = [];
+    const ctx = { s, names, ev: e => log.length < 900 && log.push(e), defs: {}, reso: {} };
+    const all = [...s.allies, ...s.foes]; all.forEach(u => { u.shield = 0; });
+    const before = JSON.parse(JSON.stringify(all.map(u => ({ key: u.key, hp: u.hp, sp: u.sp, st: u.st, shield: 0, staggered: u.staggered }))));
+    const A = [], E = [];
+    for (const sl of F.allySlots(s)) {
+      const u = sl.u, p = (((picks[u.key] || {}).acts) || [])[sl.a] || { opt: Math.floor(rnd() * s.cfg.options) };
+      let sk; if (p.def !== undefined && p.def !== null) sk = u.def[p.def] || u.def[0];
+      else { const i = Math.max(0, Math.min(s.cfg.options - 1, +p.opt || 0)), id = u.hand[sl.a][i]; sk = u.atk.find(k => k.id === id) || u.atk[0]; u.hand[sl.a].splice(i, 1); }
+      if (u.staggered) continue;
+      A.push({ slot: sl.key, u, sk, target: p.target });
+    }
+    const mine = (picks.master || {}).foes || {};
+    for (const sl of F.foeSlots(s)) {
+      const u = sl.u, p = mine[sl.key] || {}, list = [...u.atk, ...u.def]; if (u.staggered) continue;
+      E.push({ slot: sl.key, u, sk: list.find(k => k.id === p.skill) || u.atk[Math.floor(rnd() * u.atk.length)], target: p.target });
+    }
+    /* ressonância: 2+ habilidades do mesmo pecado dão +1, +2... de nível de ataque */
+    const seen = {}; A.forEach(x => { if (!x.sk.sin || F.isDef(x.sk)) return; seen[x.sk.sin] = (seen[x.sk.sin] || 0) + 1; ctx.reso[x.u.key + x.sk.id] = seen[x.sk.sin] - 1; });
+    A.forEach(x => { if (x.sk.sin) s.res[x.sk.sin] = (s.res[x.sk.sin] || 0) + 1; });
+    const acts = [...A, ...E];
+    acts.forEach(x => { if (F.isDef(x.sk)) ctx.defs[x.u.key] = { u: x.u, sk: x.sk }; });
+    acts.forEach(x => { fire(ctx, x.sk, 'combat', x.u, x.u); });
+    /* guarda: vira escudo antes dos golpes */
+    Object.values(ctx.defs).forEach(d => { if (d.sk.kind !== 'def') return; const c = toss(d.u, d.sk.coins, d.sk); d.u.shield = total(d.sk, c); ctx.ev({ t: 'fx', u: d.u.key, txt: `GUARDA +${d.u.shield}`, shield: d.u.shield }); fire(ctx, d.sk, 'use', d.u, d.u); });
+
+    const used = new Set(), aliveOf = l => l.filter(u => u.hp > 0), order = [...acts].filter(x => !F.isDef(x.sk)).sort((a, b) => b.u.speed - a.u.speed || (a.u.side === 'a' ? -1 : 1));
+    /* quem enfrenta quem */
+    const pair = new Map(), atkA = A.filter(x => !F.isDef(x.sk)), atkE = E.filter(x => !F.isDef(x.sk));
+    if (s.cfg.type === 'chain') atkA.forEach((x, i) => { const y = atkE[i]; if (y) { pair.set(x, y); pair.set(y, x); } });
+    else {
+      for (const x of atkA) { const y = atkE.find(e => e.slot === x.target) || null; if (!y || pair.has(y)) continue; /* confronta se o inimigo mirou nele, ou se ele é mais rápido e intercepta */ if (y.target === x.u.key || x.u.speed > y.u.speed) { pair.set(x, y); pair.set(y, x); } }
+      for (const y of atkE) { if (pair.has(y)) continue; const x = atkA.find(a => !pair.has(a) && a.u.key === y.target && a.target === y.slot); if (x) { pair.set(x, y); pair.set(y, x); } }
+    }
+    const targetOf = x => {
+      const foes = aliveOf(x.u.side === 'a' ? s.foes : s.allies); if (!foes.length) return null;
+      if (s.cfg.type === 'target' && x.target) { const k = String(x.target).split(':')[0], t = foes.find(f => f.key === k); if (t) return t; }
+      if (s.cfg.type === 'chain') return foes[0];
+      return foes[Math.floor(rnd() * foes.length)];
+    };
+    const run = (x, T, coins, clashes) => {
+      attack(ctx, x, T, coins, clashes);
+      aliveOf(x.u.side === 'a' ? s.foes : s.allies).filter(o => o !== T).slice(0, x.sk.weight - 1).forEach(o => attack(ctx, x, o, coins, clashes, false));
+    };
+    for (const x of order) {
+      if (used.has(x) || x.u.hp <= 0 || x.u.staggered) continue;
+      used.add(x); const y = pair.get(x);
+      if (y && !used.has(y) && y.u.hp > 0 && !y.u.staggered) {
+        used.add(y); fire(ctx, x.sk, 'use', x.u, y.u); fire(ctx, y.sk, 'use', y.u, x.u);
+        const r = clash(ctx, x, y); run(r.W, r.L.u, r.coins, r.n);
+      } else {
+        const T = (y && y.u.hp > 0 ? y.u : targetOf(x)); if (!T) continue;
+        fire(ctx, x.sk, 'use', x.u, T); run(x, T, x.sk.coins, 0);
+      }
+    }
+    /* fim do turno */
+    for (const u of all) {
+      if (u.hp <= 0) continue;
+      fire(ctx, null, 'tend', u, u);
+      if (u.st.burn) { hurt(ctx, u, stat(u, 'burn'), 'Queimadura'); spend(u, 'burn'); }
+      for (const [k, x] of Object.entries(u.st)) if (!DOT.includes(k) && x.ttl && --x.ttl <= 0) delete u.st[k];
+      if (u.staggered) u.staggered--;
+      u.shield = 0;
+    }
+    s.turn++;
+    if (!aliveOf(s.foes).length) s.result = 'win'; else if (!aliveOf(s.allies).length) s.result = 'lose';
+    else { rollSpeed(s); all.forEach(u => fire(ctx, null, 'tstart', u, u)); fillHands(s); }
+    s.phase = s.result ? 'end' : 'pick'; s.log = log; s.before = before;
+    return s;
+  };
+})(window.LC);
+
+</script>
+<script>
+/* ====== Fases em tela cheia e tela de combate ====== */
+(function (LC) {
+  const { $, $$, h, esc } = LC;
+  const url = v => v ? LC.url(v) : '';
+  const master = () => LC.S.mode === 'master';
+  const SINC = { wrath: '#d7372b', lust: '#e8802a', sloth: '#e0b93a', gluttony: '#7fae3a', gloom: '#3f9ed0', pride: '#3657c8', envy: '#8a4bc0' };
+  const DEFN = { def: 'GUARDA', evade: 'ESQUIVA', ctr: 'CONTRA' };
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  /* ---------- camada em tela cheia (palco 1600×900 escalado) ---------- */
+  let layers = [];
+  const fitAll = () => layers.forEach(l => { const s = Math.min(innerWidth / 1600, innerHeight / 900); l.st.style.transform = `translate(-50%,-50%) scale(${s})`; });
+  addEventListener('resize', fitAll);
+  const open = cls => {
+    const st = h('div', { class: 'fs-st' }), el = h('div', { class: 'fs ' + cls }, st); document.body.append(el);
+    const l = { el, st, timers: [], closed: false, onclose: null };
+    l.close = () => { l.closed = true; l.timers.forEach(clearInterval); el.remove(); layers = layers.filter(x => x !== l); document.body.classList.toggle('fs-on', !!layers.length); l.onclose && l.onclose(); };
+    l.toast = m => { const t = h('div', { class: 'fs-toast' }, m); st.append(t); setTimeout(() => t.remove(), 2600); };
+    layers.push(l); document.body.classList.add('fs-on'); fitAll(); return l;
+  };
+  LC.closeLayers = () => layers.slice().reverse().forEach(l => l.close());
+  const full = () => { const d = document.documentElement; document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen && d.requestFullscreen().catch(() => { }); };
+
+  /* ---------- 1) tela de fases ---------- */
+  LC.stagesPage = () => {
+    const c = LC.S.camp, modes = (c.modes || []).filter(m => master() || m.visible !== false);
+    return `<div class="stg"><div class="stg-h"><b>${esc(c.labels.drive)}</b>${master() ? '<button class="mbtn" data-fase="+">+ Nova fase</button>' : ''}</div>
+      <div class="stg-g scroll">${modes.map((m, i) => { const mk = m.markers || [], d = mk.filter(k => k.done).length;
+        return `<button class="stg-c ${m.visible === false ? 'ghost' : ''}" data-fase="${m.id}">${m.thumb || m.bg ? LC.artImg(m.thumb || m.bg, m.thumb ? m.thumbArt : m.bgArt) : ''}<i>${String(i + 1).padStart(2, '0')}</i><span><b>${esc(m.name)}</b><small>${esc(m.sub || '')}${master() ? ` · ${d}/${mk.length} concluídos` : ''}</small></span></button>`; }).join('') || `<p class="empty">${master() ? 'Nenhuma fase ainda. Clique em "+ Nova fase".' : 'Nenhuma fase liberada ainda.'}</p>`}</div></div>`;
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-fase]'); if (!b) return; LC.sfx.click(); let id = b.dataset.fase;
+    if (id === '+') {
+      const name = prompt('Nome da fase:', 'Prólogo'); if (!name) return;
+      id = LC.uid('mo'); (LC.S.camp.modes = LC.S.camp.modes || []).push({ id, name, sub: '', title: '', visible: true, thumb: '', thumbArt: { x: 50, y: 50, s: 100 }, bg: '', bgArt: { x: 50, y: 50, s: 100 }, markers: [] }); LC.saveSoon(); LC.render();
+    }
+    openPhase(id);
+  });
+
+  /* ---------- 2) tela de uma fase ---------- */
+  function openPhase(moId) {
+    const L = open('phase'); let sel = null, sig = '';
+    const mo = () => (LC.S.camp.modes || []).find(m => m.id === moId);
+    const save = () => { LC.saveSoon(); draw(); };
+    function draw() {
+      const m = mo(); if (!m) return L.close();
+      const mks = m.markers || [], next = mks.find(k => !k.done), shown = master() ? mks : mks.filter(k => k.done || k === next);
+      const cur = shown.find(k => k.id === sel);
+      sig = JSON.stringify(m) + JSON.stringify(LC.S.st.mclaimed || {});
+      L.st.innerHTML = `<div class="ph-full">${m.bg ? LC.artImg(m.bg, m.bgArt) : ''}</div>
+        <button class="fs-back" data-a="back">‹ Voltar</button><button class="fs-fs" data-a="fs" title="Tela cheia">⛶</button>
+        <div class="fs-title"><small>${esc(m.sub || '')}</small><b>${esc(m.title || m.name)}</b></div>
+        ${shown.map(k => `<button class="pin ${k.isCombat ? 'war' : ''} ${k.done ? 'done' : ''} ${k === cur ? 'sel' : ''}" data-pin="${k.id}" style="left:${+k.x || 0}%;top:${+k.y || 0}%"><i>${k.icon ? `<img src="${url(k.icon)}" alt="">` : k.isCombat ? '⚔' : '◆'}</i><em>${esc(k.name)}</em></button>`).join('')}
+        ${master() ? `<div class="fs-tools"><button data-a="add">+ Marcador</button><button data-a="war">+ Combate</button><button data-a="bg">Imagem de fundo</button><span>Arraste os marcadores para posicionar</span></div>` : ''}
+        ${cur ? `<aside class="pin-card"><button class="x" data-a="unsel">✕</button>
+          ${master() ? `<label>Nome<input data-f="name" value="${esc(cur.name)}"></label><label>Descrição<textarea data-f="desc" rows="5">${esc(cur.desc || '')}</textarea></label>
+            <label class="ck"><input type="checkbox" data-f="isCombat" ${cur.isCombat ? 'checked' : ''}> Fase de combate</label>` : `<h3>${esc(cur.name)}</h3><p>${LC.nl2br(cur.desc || '')}</p>`}
+          ${(cur.phases || []).filter(p => p.title || p.text).map((p, i) => master() || cur.done || i <= (+cur.cur || 0) ? `<div class="old"><b>${esc(p.title || '')}</b><p>${LC.nl2br(p.text || '')}</p></div>` : '').join('')}
+          ${cur.isCombat ? '<button class="go" data-a="fight">⚔ ENTRAR NO COMBATE</button>' : ''}
+          ${cur.reward && LC.rewardText(cur.reward) ? `<p class="rw">Recompensa: ${esc(LC.rewardText(cur.reward))}</p>${!master() && cur.done ? `<button data-a="claim" ${(LC.S.st.mclaimed || {})[cur.id] ? 'disabled' : ''}>${(LC.S.st.mclaimed || {})[cur.id] ? '✔ Recebido' : 'Receber'}</button>` : ''}` : ''}
+          ${master() ? `<div class="row">${cur.isCombat ? '<button data-a="cfg">Montar inimigos</button>' : ''}<button data-a="icon">Ícone</button><button data-a="done">${cur.done ? 'Reabrir' : 'Concluir'}</button><button class="dang" data-a="del">Apagar marcador</button></div>` : ''}</aside>` : ''}`;
+    }
+    const pick = (kind, cb) => LC.pickFile('image/*', async f => { L.toast('Enviando imagem...'); try { cb(await LC.fileToDataURL(f, kind)); save(); } catch { L.toast('Não consegui ler a imagem.'); } });
+    L.st.addEventListener('click', async e => {
+      const b = e.target.closest('[data-a]'); if (!b) return; LC.sfx.click(); const a = b.dataset.a, m = mo(), k = (m.markers || []).find(x => x.id === sel);
+      if (a === 'back') return L.close();
+      if (a === 'fs') return full();
+      if (a === 'unsel') { sel = null; return draw(); }
+      if (a === 'add' || a === 'war') { m.markers = m.markers || []; const n = { id: LC.uid('k'), name: a === 'war' ? 'Combate' : 'Marcador', x: 30 + (m.markers.length * 11) % 45, y: 40 + (m.markers.length * 17) % 35, icon: '', iconArt: { x: 50, y: 50, s: 100 }, desc: '', done: false, cur: 0, phases: [], isCombat: a === 'war', reward: { items: [] } }; m.markers.push(n); sel = n.id; return save(); }
+      if (a === 'bg') return pick('banner', v => { m.bg = v; });
+      if (a === 'icon') return pick('icon', v => { k.icon = v; });
+      if (a === 'done') { k.done = !k.done; return save(); }
+      if (a === 'del') { if (!confirm(`Apagar o marcador "${k.name}"?`)) return; m.markers.splice(m.markers.indexOf(k), 1); sel = null; return save(); }
+      if (a === 'claim') { try { await LC.act('marker', { mode: m.id, marker: k.id }); L.toast('Recompensa recebida!'); } catch (x) { L.toast(LC.userErr(x)); } return draw(); }
+      if (a === 'cfg') return openConfig(k, draw);
+      if (a === 'fight') return openFight(m, k);
+    });
+    L.st.addEventListener('change', e => { const f = e.target.dataset.f; if (!f) return; const k = (mo().markers || []).find(x => x.id === sel); k[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; save(); });
+    L.st.addEventListener('pointerdown', e => {
+      const p = e.target.closest('[data-pin]'); if (!p) return;
+      const k = (mo().markers || []).find(x => x.id === p.dataset.pin), r = L.st.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY; let moved = false;
+      const mv = ev => { if (!master() || (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6)) return; moved = true; k.x = Math.round(Math.max(2, Math.min(98, (ev.clientX - r.left) / r.width * 100)) * 10) / 10; k.y = Math.round(Math.max(4, Math.min(94, (ev.clientY - r.top) / r.height * 100)) * 10) / 10; p.style.left = k.x + '%'; p.style.top = k.y + '%'; };
+      const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (moved) save(); else { sel = k.id; draw(); } };
+      addEventListener('pointermove', mv); addEventListener('pointerup', up);
+    });
+    /* o jogador vê as mudanças do mestre sozinho */
+    L.timers.push(setInterval(() => { const m = mo(); if (!master() && (!m || JSON.stringify(m) + JSON.stringify(LC.S.st.mclaimed || {}) !== sig)) draw(); }, 2500));
+    L.onclose = () => LC.S.camp && LC.render();
+    draw();
+  }
+
+  /* ---------- montagem do combate (mestre) ---------- */
+  const newEnemy = n => ({ id: LC.uid('en'), name: 'Inimigo ' + n, img: '', icon: '', hp: 60, speed: '2-5', lv: 1, def: 0, actions: 1, stagger: 30, resist: [], skills: [{ id: LC.uid('k'), name: 'Golpe', kind: 's1', sin: '', dmg: 'blunt', power: 4, coin: 3, coins: 1, effects: [] }], passives: [] });
+  const combatOf = k => (k.combat = Object.assign({ type: 'chain', options: 2, actions: 1, enemies: [] }, k.combat || {}));
+  function openConfig(k, done) {
+    const { F, sub, sec, note, skillsEd } = LC.form, cb = combatOf(k), L = open('cfg');
+    L.st.append(h('button', { class: 'fs-back', onclick: () => { L.close(); done(); } }, '‹ Voltar para a fase'), h('div', { class: 'cfg-body panel-like' },
+      sec('Regras deste combate',
+        F.select(cb, 'type', 'Tipo', [['chain', 'Tipo 1 · Chain (só escolhem habilidades)'], ['target', 'Tipo 2 · Escolhem habilidade e alvo']]),
+        h('div', { class: 'grid2' }, F.select(cb, 'options', 'Opções de habilidade por personagem', [[1, '1'], [2, '2'], [3, '3']]), F.select(cb, 'actions', 'Ações por jogador em cada turno', [[1, '1'], [2, '2'], [3, '3']])),
+        F.img(cb, 'bg', 'Fundo do combate', 'banner')),
+      sec('Inimigos (o 1º da lista é o mais próximo)', sub(cb.enemies, { add: 'Inimigo', make: () => newEnemy(cb.enemies.length + 1), label: x => x.name, row: x => { x.skills = x.skills || []; x.resist = x.resist || []; return [
+        h('div', { class: 'grid2' }, F.text(x, 'name', 'Nome'), F.select(x, 'actions', 'Ataques por turno', [[1, '1'], [2, '2'], [3, '3']])),
+        h('div', { class: 'grid4' }, F.text(x, 'hp', 'Vida'), F.text(x, 'speed', 'Velocidade (ex.: 2-5)'), F.text(x, 'lv', 'Nível'), F.text(x, 'def', 'Defesa')),
+        F.text(x, 'stagger', 'Atordoa com quantos % de vida'), F.img(x, 'img', 'Imagem', 'art'),
+        sec('Resistências', sub(x.resist, { add: 'Resistência', make: () => ({ dmg: 'slash', level: 'normal', mult: '' }), label: r => (LC.DMG.concat(LC.SINS).find(y => y[0] === r.dmg) || ['', '—'])[1], row: r => h('div', { class: 'grid3' }, F.select(r, 'dmg', 'Contra', [...LC.DMG, ...LC.SINS]), F.select(r, 'level', 'Nível', LC.RES_LV), F.text(r, 'mult', 'Multiplicador')) })),
+        sec('Habilidades', skillsEd(x.skills))]; } })),
+      note('Os efeitos com regra automática são os da lista "Prontos". Condições escritas em texto você resolve na hora, ajustando Vida e Sanidade na tela do combate.')));
+  }
+
+  /* ---------- ficha de cada jogador na luta ---------- */
+  const allyFrom = (st, player, sinnerId) => {
+    const c = LC.S.camp, E = LC.engine, it = E.equipped(c, st, player.id, sinnerId); if (!it) return null;
+    const pr = E.progOf(st, it), s = c.sinners.find(x => x.id === sinnerId) || {};
+    const val = key => { let v = it[key] || s[key]; for (const r of (it.levels || []).slice().sort((a, b) => a.lv - b.lv)) { if (+r.lv > pr.lv || !r[key]) continue; v = key === 'speed' ? r[key] : (+v || 0) + (+r[key] || 0); } return v; };
+    const ok = k => pr.t >= (+k.tmin || 1) && pr.t <= (+k.tmax || 4) && pr.lv >= (+k.lmin || 1);
+    return { key: player.id, side: 'a', name: it.name, owner: player.name, icon: it.icon || it.img, img: it.img, hp: val('hp') || 100, speed: val('speed') || '3-6', def: val('def'), lv: pr.lv, resist: it.resist, skills: (it.skills || []).filter(ok), passives: (it.passives || []).filter(ok) };
+  };
+
+  /* ---------- 3) tela de combate ---------- */
+  function openFight(m, k) {
+    const L = open('war'), camp = LC.S.camp, fid = k.id;
+    let data = null, me = { acts: [], foes: {} }, turnKey = '', playing = false, seen = '', cursor = null, busy = false, setup = {}, members = [], speed = 1;
+    const st = () => data && data.state;
+    const mineKey = () => data && data.who;
+
+    const load = async () => {
+      if (L.closed || busy || playing) return; busy = true;
+      try {
+        const d = await LC.net.combatGet(camp.id, fid); if (L.closed) return;
+        const sig = d ? JSON.stringify([d.ver, d.ready, d.locked, d.mine && d.mine.done]) : 'none';
+        if (sig === seen) return; const prev = data; data = d; seen = sig;
+        if (d) {
+          const tk = d.state.id + ':' + d.state.turn;
+          if (tk !== turnKey) { const animate = prev && prev.state && prev.state.id === d.state.id && d.state.log.length; turnKey = tk; me = { acts: [], foes: {} }; cursor = null; if (d.mine) restore(d.mine.pick); if (animate) { await play(d.state); } }
+          if (d.locked && master() && d.state.phase === 'pick') {
+            const names = Object.fromEntries((camp.effects || []).map(x => [x.id, x.name]));
+            await LC.net.combatSave(camp.id, fid, LC.fight.resolve(d.state, d.picks || {}, names)); setTimeout(load, 100);
+          }
+        } else if (master()) members = await LC.net.members(camp.id);
+        draw();
+      } catch (e) { console.error(e); L.toast(e.message || 'Falha de conexão.'); seen = ''; }
+      finally { busy = false; }
+    };
+    const restore = p => { if (!p) return; if (p.acts) me.acts = p.acts; if (p.foes) me.foes = p.foes; };
+    const send = async done => {
+      const pick = mineKey() === 'master' ? { foes: me.foes } : { acts: me.acts };
+      try { await LC.net.combatPick(camp.id, fid, st().turn, pick, done); seen = ''; await load(); draw(); } catch (e) { L.toast(LC.userErr ? LC.userErr(e) : e.message); }
+    };
+
+    /* ----- antes de começar ----- */
+    function drawSetup() {
+      const cb = combatOf(k);
+      if (!master()) { L.st.innerHTML = '<button class="fs-back" data-a="back">‹ Voltar</button><div class="war-wait"><b>Aguardando o mestre iniciar o combate…</b></div>'; return; }
+      const rows = camp.players.map(p => {
+        const mem = members.find(x => x.slot === p.id), s0 = mem ? LC.engine.norm(clone(mem.st || {}), camp) : LC.engine.norm({}, camp);
+        const opts = (p.sinners || []).map(sid => { const a = allyFrom(s0, p, sid); return a && [sid, a.name + ' · ' + ((camp.sinners.find(x => x.id === sid) || {}).name || '') + ` · Nv ${a.lv}`]; }).filter(Boolean);
+        const cur = setup[p.id] || (setup[p.id] = {}); if (!cur.touched) cur.on = !!mem && opts.length > 0; if (!opts.some(o => o[0] === cur.sid)) cur.sid = (opts[0] || [])[0];
+        if (!opts.length && !mem) return '';
+        return `<div class="su ${opts.length ? '' : 'off'}"><label><input type="checkbox" data-su="${p.id}" ${cur.on ? 'checked' : ''} ${opts.length ? '' : 'disabled'}> <b>${esc(p.name)}</b></label>
+          <select data-sid="${p.id}">${opts.map(([v, n]) => `<option value="${v}" ${v === cur.sid ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+          <small>${opts.length ? (mem ? 'conta: ' + esc(mem.name) : 'sem conta: joga sozinho, aleatório') : 'sem ID (marque um como ID inicial ou equipe)'}</small></div>`;
+      }).join('');
+      L.st.innerHTML = `<button class="fs-back" data-a="back">‹ Voltar</button><div class="war-setup"><h2>${esc(k.name)}</h2>
+        <p>${cb.type === 'target' ? 'Tipo 2 · habilidade e alvo' : 'Tipo 1 · Chain'} · ${cb.options} opção(ões) · ${cb.actions} ação(ões) por jogador · ${cb.enemies.length} inimigo(s)</p>
+        <h4>Quem entra (até 3)</h4>${rows}<div class="row"><button data-a="cfg">Montar inimigos e regras</button><button class="go" data-a="start">INICIAR COMBATE</button></div></div>`;
+    }
+    async function start() {
+      const cb = combatOf(k); if (!cb.enemies.length) return L.toast('Monte pelo menos um inimigo.');
+      const on = camp.players.filter(p => setup[p.id] && setup[p.id].on).slice(0, 3); if (!on.length) return L.toast('Escolha pelo menos um jogador.');
+      const allies = on.map(p => { const mem = members.find(x => x.slot === p.id); return allyFrom(LC.engine.norm(clone((mem && mem.st) || {}), camp), p, setup[p.id].sid); }).filter(Boolean);
+      const foes = cb.enemies.map(x => ({ ...x, key: x.id, side: 'f', icon: x.img }));
+      const s = LC.fight.create(cb, allies, foes); s.need = on.filter(p => members.some(x => x.slot === p.id)).map(p => p.id); s.bg = cb.bg || m.bg || '';
+      s.allies.forEach((u, i) => { u.owner = allies[i].owner; });
+      try { await LC.saveNow(); await LC.net.combatSave(camp.id, fid, s); seen = ''; load(); } catch (e) { L.toast(e.message); }
+    }
+
+    /* ----- desenho ----- */
+    const skOf = (u, id) => u.atk.concat(u.def).find(x => x.id === id) || u.atk[0];
+    const hex = (sk, cls, attr) => `<button class="hex ${cls}" ${attr} style="--c:${SINC[sk.sin] || '#8b7a63'}" title="${esc(sk.name)}${sk.desc ? '\n' + esc(sk.desc) : ''}">
+      <span>${sk.sin ? `<img src="${LC.ui('sin-' + sk.sin)}" alt="">` : ''}</span><b>${DEFN[sk.kind] || (sk.kind || '').toUpperCase().replace('OTH', '★')}</b><em>${sk.power}${sk.coin >= 0 ? '+' : ''}${sk.coin}×${sk.coins}</em><small>${esc(sk.name)}</small></button>`;
+    const unit = (u, tag) => `<div class="un ${u.side} ${u.hp <= 0 ? 'dead' : ''} ${u.staggered ? 'stag' : ''}" data-u="${u.key}">
+      <div class="un-sp">${u.img ? `<img src="${url(u.img)}" alt="">` : `<i>${esc(u.name[0] || '?')}</i>`}</div>
+      <div class="un-bar"><i style="width:${u.hp / u.max * 100}%"></i></div><div class="un-n"><b class="hpn">${u.hp}</b><span class="spn">SP ${u.sp}</span>${u.shield ? `<span>🛡${u.shield}</span>` : ''}<span class="vel">⚡${u.speed}</span></div>
+      <div class="un-name">${esc(u.name)}</div><div class="un-st">${chips(u.st)}</div>${tag || ''}<div class="coins"></div></div>`;
+    const chips = stt => Object.entries(stt || {}).map(([key, x]) => `<span class="s-${key}">${esc(x.name)} ${x.pot}${x.count ? '/' + x.count : ''}</span>`).join('');
+    const slotName = (s, key) => { const [uk, a] = String(key || '').split(':'), u = s.allies.concat(s.foes).find(x => x.key === uk); return u ? u.name + (u.actions > 1 ? ' #' + (+a + 1) : '') : ''; };
+
+    function dash(s) {
+      const who = mineKey(), target = s.cfg.type === 'target', locked = data.mine && data.mine.done;
+      if (who === 'master') return s.foes.filter(u => u.hp > 0).map(u => `<div class="col foe"><div class="por">${u.img ? `<img src="${url(u.img)}" alt="">` : ''}</div><b>${esc(u.name)}</b>
+        ${Array.from({ length: u.actions }, (_, a) => { const key = u.key + ':' + a, p = me.foes[key] || {};
+          return `<div class="act"><div class="opts">${u.atk.concat(u.def).map(sk => hex(sk, (p.skill === sk.id ? 'on' : p.skill ? 'dim' : '') + ' sm', `data-fs="${key}" data-id="${sk.id}"`)).join('')}</div>${target ? `<button class="tg ${cursor === key ? 'wait' : ''}" data-tg="${key}">${p.target ? '→ ' + esc(slotName(s, p.target)) : 'escolher alvo'}</button>` : ''}</div>`; }).join('')}</div>`).join('');
+      return s.allies.map(u => {
+        const mine = u.key === who, ready = data.ready && data.ready[u.key];
+        return `<div class="col ${mine ? 'mine' : 'other'} ${u.hp <= 0 || u.staggered ? 'off' : ''}"><button class="por" ${mine ? 'data-def="1" title="Clique no retrato para usar a defesa"' : ''}>${u.icon ? `<img src="${url(u.icon)}" alt="">` : `<i>${esc(u.name[0])}</i>`}</button><b>${esc(u.owner || u.name)}</b>
+          ${u.staggered ? '<em class="warn">ATORDOADO</em>' : u.hp <= 0 ? '<em class="warn">CAÍDO</em>' : !mine ? `<em class="${ready ? 'ok' : ''}">${ready ? '✔ confirmado' : 'escolhendo…'}</em>` :
+            `<div class="acts-r n${s.cfg.actions}">` + Array.from({ length: s.cfg.actions }, (_, a) => { const p = me.acts[a] || {}, any = p.opt !== undefined || p.def !== undefined;
+              const list = p.def !== undefined ? hex(u.def[p.def] || u.def[0], 'on', `data-op="${a}" data-undef="1"`) : u.hand[a].map((id, i) => hex(skOf(u, id), p.opt === i ? 'on' : any ? 'dim' : '', `data-op="${a}" data-i="${i}"`)).join('');
+              return `<div class="act"><div class="opts">${list}</div>${target ? `<button class="tg ${cursor === u.key + ':' + a ? 'wait' : ''}" data-tg="${u.key}:${a}">${p.target ? '→ ' + esc(slotName(s, p.target)) : 'escolher alvo'}</button>` : ''}</div>`; }).join('') + '</div>'}</div>`;
+      }).join('') + (who && s.allies.some(u => u.key === who) ? '' : '<div class="col"><em>Você está assistindo.</em></div>');
+    }
+    const complete = s => {
+      if (mineKey() === 'master') return s.foes.every(u => u.hp <= 0 || u.staggered || Array.from({ length: u.actions }, (_, a) => me.foes[u.key + ':' + a] || {}).every(p => p.skill && (s.cfg.type !== 'target' || p.target)));
+      const u = s.allies.find(x => x.key === mineKey()); if (!u) return false;
+      return u.hp <= 0 || u.staggered || Array.from({ length: s.cfg.actions }, (_, a) => me.acts[a] || {}).every(p => (p.opt !== undefined || p.def !== undefined) && (p.def !== undefined || s.cfg.type !== 'target' || p.target));
+    };
+    function draw() {
+      if (L.closed || playing) return; if (!data) return drawSetup();
+      const s = st(), who = mineKey(), done = data.mine && data.mine.done, isM = who === 'master';
+      const order = isM ? LC.fight.allySlots(s) : LC.fight.foeSlots(s);
+      L.st.innerHTML = `<div class="war-bg">${s.bg ? `<img src="${url(s.bg)}" alt="">` : ''}</div>
+        <button class="fs-back" data-a="back">‹ Voltar</button><button class="fs-fs" data-a="fs">⛶</button>
+        <div class="war-top"><b>TURNO ${s.turn}</b><small>${s.cfg.type === 'target' ? 'Alvo escolhido' : 'Chain'}</small>${isM ? '<button data-a="end">Encerrar combate</button>' : ''}</div>
+        <div class="war-order"><small>${isM ? 'Ações dos jogadores (velocidade)' : 'Ataques inimigos (proximidade)'}</small>${order.map((o, i) => `<button data-slot="${o.key}" class="${cursor ? 'can' : ''}"><i>${i + 1}</i>${esc(o.u.name)}${o.u.actions > 1 ? ' #' + (o.a + 1) : ''}<em>⚡${o.u.speed}</em></button>`).join('')}</div>
+        <div class="war-field"><div class="side a">${s.allies.map(u => unit(u)).join('')}</div><div class="side f">${s.foes.map(u => unit(u)).join('')}</div></div>
+        <div class="war-sin">${LC.SINS.map(([key, n]) => `<div class="${s.res[key] ? 'has' : ''}" style="--c:${SINC[key]}" title="${n}"><img src="${LC.ui('sin-' + key)}" alt="${n}"><b>${s.res[key] || 0}</b></div>`).join('')}</div>
+        <div class="war-log"></div>
+        ${s.phase === 'end' ? `<div class="war-end ${s.result}"><b>${s.result === 'win' ? 'VITÓRIA' : 'DERROTA'}</b>${isM ? '<button data-a="end">Fechar combate</button>' : ''}</div>` : `<div class="war-dash">${dash(s)}
+          <div class="go-box"><button class="go ${done ? 'done' : ''}" data-a="confirm" ${complete(s) ? '' : 'disabled'}>${done ? '✔ CONFIRMADO<br><small>clique para mudar</small>' : 'CONFIRMAR'}</button>
+          <small>${[...s.need, 'master'].map(w => `${data.ready && data.ready[w] ? '✔' : '…'} ${w === 'master' ? 'Mestre' : esc((s.allies.find(u => u.key === w) || {}).owner || w)}`).join(' · ')}</small></div></div>`}`;
+    }
+
+    /* ----- animação do turno ----- */
+    async function play(s) {
+      playing = true;
+      const ghost = clone(s); ghost.allies.concat(ghost.foes).forEach(u => Object.assign(u, clone(s.before.find(b => b.key === u.key) || {})));
+      const keep = data; data = { ...data, state: { ...ghost, phase: 'pick' }, mine: null, ready: {} }; playing = false; draw(); playing = true; data = keep;
+      const dashEl = $('.war-dash', L.st); dashEl && (dashEl.innerHTML = '<div class="col"><button class="skip">Pular animação ⏭</button></div>');
+      let skip = false; dashEl && dashEl.addEventListener('click', () => { skip = true; });
+      const wait = ms => skip || L.closed ? Promise.resolve() : new Promise(r => setTimeout(r, ms / speed));
+      const el = key => $(`.un[data-u="${key}"]`, L.st), U = key => s.allies.concat(s.foes).find(u => u.key === key), log = $('.war-log', L.st);
+      const say = t => { log.innerHTML = `<b>${t}</b>` ; };
+      const coins = (key, arr, pow) => { const u = el(key); if (u) $('.coins', u).innerHTML = arr.map(c => `<i class="${c ? 'h' : 't'}"></i>`).join('') + (pow !== undefined ? `<b>${pow}</b>` : ''); };
+      const float = (key, t, cls = '') => { const u = el(key); if (!u || skip) return; const f = h('div', { class: 'float ' + cls }, t); u.append(f); setTimeout(() => f.remove(), 1100); };
+      for (const e of s.log) {
+        if (L.closed) break;
+        if (e.t === 'clash') {
+          say(`CONFRONTO: ${esc(U(e.a).name)} (${esc(e.as)}) × ${esc(U(e.b).name)} (${esc(e.bs)})`); el(e.a) && el(e.a).classList.add('now'); el(e.b) && el(e.b).classList.add('now');
+          for (const r of e.rounds) { coins(e.a, r.a, r.av); coins(e.b, r.b, r.bv); LC.sfx.click(); await wait(750); }
+          await wait(300); [e.a, e.b].forEach(x => { el(x) && el(x).classList.remove('now'); coins(x, []); });
+        } else if (e.t === 'atk') { say(`${esc(U(e.u).name)} usa ${esc(e.sk)} em ${esc(U(e.to).name)}`); $$('.un.now', L.st).forEach(x => x.classList.remove('now')); el(e.u) && el(e.u).classList.add('now'); await wait(500); }
+        else if (e.t === 'dmg') {
+          if (e.from && e.coin !== undefined) coins(e.from, [e.coin], e.pow);
+          const u = el(e.u); if (u) { $('.hpn', u).textContent = e.hp; $('.un-bar i', u).style.width = e.hp / U(e.u).max * 100 + '%'; u.classList.remove('hit'); void u.offsetWidth; u.classList.add('hit'); }
+          float(e.u, `${e.label ? e.label + ' ' : ''}-${e.n}${e.block ? ` (🛡${e.block})` : ''}`, e.label === 'CRÍTICO' ? 'crit' : ''); await wait(520); if (e.from) coins(e.from, []);
+        } else if (e.t === 'fx') { const u = el(e.u); if (u) { if (e.hp !== undefined) $('.hpn', u).textContent = e.hp; if (e.st) $('.un-st', u).innerHTML = chips(e.st); if (e.dead) u.classList.add('dead'); if (e.stag) u.classList.add('stag'); } float(e.u, e.txt, 'fx'); await wait(420); }
+      }
+      await wait(600); playing = false; draw();
+    }
+
+    L.st.addEventListener('change', e => { const a = e.target.dataset.su, b = e.target.dataset.sid; if (a) Object.assign(setup[a], { on: e.target.checked, touched: true }); if (b) setup[b].sid = e.target.value; });
+    L.st.addEventListener('click', e => {
+      const t = e.target.closest('button,[data-u]'); if (!t || playing) return; const d = t.dataset;
+      if (d.a) {
+        LC.sfx.click();
+        if (d.a === 'back') return L.close();
+        if (d.a === 'fs') return full();
+        if (d.a === 'cfg') return openConfig(k, () => draw());
+        if (d.a === 'start') return start();
+        if (d.a === 'end') { if (confirm('Encerrar e apagar este combate?')) LC.net.combatSave(camp.id, fid, null).then(() => { data = null; seen = ''; turnKey = ''; load(); }); return; }
+        if (d.a === 'confirm') return send(!(data.mine && data.mine.done));
+      }
+      if (!data) return;
+      const s = st(), locked = () => { if (data.mine && data.mine.done) { L.toast('Você já confirmou. Clique em CONFIRMADO para mudar.'); return true; } return false; };
+      if (d.def) { if (locked()) return; const u = s.allies.find(x => x.key === mineKey()); const a = Math.max(0, Array.from({ length: s.cfg.actions }, (_, i) => me.acts[i]).findIndex(p => !p || (p.opt === undefined && p.def === undefined))); const p = me.acts[a] || {}; const i = p.def === undefined ? 0 : (p.def + 1) % (u.def.length + 1); me.acts[a] = i >= u.def.length ? {} : { def: i }; LC.sfx.click(); return draw(); }
+      if (d.op !== undefined) { if (locked()) return; const a = +d.op; LC.sfx.click(); me.acts[a] = d.undef ? {} : { opt: +d.i, target: (me.acts[a] || {}).target }; if (s.cfg.type === 'target' && !d.undef) cursor = mineKey() + ':' + a; return draw(); }
+      if (d.fs) { if (locked()) return; LC.sfx.click(); me.foes[d.fs] = { ...(me.foes[d.fs] || {}), skill: d.id }; if (s.cfg.type === 'target') cursor = d.fs; return draw(); }
+      if (d.tg) { if (locked()) return; cursor = d.tg; L.toast('Agora clique no alvo.'); return draw(); }
+      const tk = d.slot || (d.u && (() => { const u = s.allies.concat(s.foes).find(x => x.key === d.u); return u && u.key + ':0'; })());
+      if (tk && cursor) {
+        const u = s.allies.concat(s.foes).find(x => x.key === tk.split(':')[0]), isM = mineKey() === 'master';
+        if (!u || (isM ? u.side !== 'a' : u.side !== 'f') || u.hp <= 0) return;
+        if (isM) me.foes[cursor] = { ...(me.foes[cursor] || {}), target: tk }; else { const a = +cursor.split(':')[1]; me.acts[a] = { ...(me.acts[a] || {}), target: tk }; }
+        cursor = null; LC.sfx.click(); return draw();
+      }
+      if (d.u && master()) { const u = s.allies.concat(s.foes).find(x => x.key === d.u); const v = prompt(`Ajuste manual de ${u.name}: Vida, Sanidade`, `${u.hp}, ${u.sp}`); if (v === null) return; const [hp, sp] = v.split(',').map(x => parseInt(x, 10)); if (!isNaN(hp)) u.hp = Math.max(0, Math.min(u.max, hp)); if (!isNaN(sp)) u.sp = Math.max(-45, Math.min(45, sp)); s.log = []; LC.net.combatSave(camp.id, fid, s).then(() => { seen = ''; load(); }); }
+    });
+    L.timers.push(setInterval(load, 2000));
+    L.el.classList.add('war'); draw(); load();
+  }
 })(window.LC);
 
 </script>
@@ -2722,6 +3309,17 @@ window.LC = window.LC || {};
     F.select(k, 'tmax', 'Vale até o enlace', [[4, 'IV (não some)'], [1, 'I'], [2, 'II'], [3, 'III']]),
     F.num(k, 'lmin', 'A partir do nível', 1));
 
+  /* editor de habilidades (IDs/EGOs e inimigos) */
+  const skillsEd = arr => sub(arr, {
+    add: 'Habilidade', make: () => ({ id: LC.uid('k'), name: 'Nova habilidade', kind: 's1', sin: '', dmg: '', power: 4, coin: 3, coins: 1, off: 0, weight: 1, cost: '', cond: '', desc: '', effects: [] }), label: k => k.name || 'Habilidade',
+    row: k => { k.id = k.id || LC.uid('k'); k.effects = k.effects || []; return [h('div', { class: 'grid2' }, F.text(k, 'name', 'Nome'), F.select(k, 'kind', 'Tipo', LC.SKILL_KINDS)),
+      h('div', { class: 'grid2' }, F.select(k, 'sin', 'Pecado', [['', '—'], ...LC.SINS]), F.select(k, 'dmg', 'Dano', [['', '—'], ...LC.DMG])),
+      h('div', { class: 'grid3' }, F.text(k, 'power', 'Poder base'), F.text(k, 'coin', 'Poder da moeda'), F.text(k, 'coins', 'Nº de moedas')),
+      h('div', { class: 'grid3' }, F.text(k, 'off', 'Bônus de nível de ataque/defesa'), F.text(k, 'weight', 'Peso (nº de alvos)'), F.text(k, 'cost', 'Custo')),
+      tierRange(k), F.text(k, 'cond', 'Condição'), F.area(k, 'desc', 'Descrição', 3), h('div', { class: 'fld' }, h('span', {}, 'Efeitos da habilidade'), effRows(k.effects))]; }
+  });
+  LC.form = { F, sub, sec: (...a) => sec(...a), note: t => note(t), skillsEd, touch };
+
   function itemBody(i) {
     const c = LC.S.camp; LC.normItem(i);
     const prev = h('button', { type: 'button', class: 'mb ghost', onclick: () => LC.modal(`<div class="fwrap prevf">${LC.fichaHTML(i, {})}</div>`, 'ficha-modal') }, '👁 Ver como o jogador vê');
@@ -2739,13 +3337,7 @@ window.LC = window.LC || {};
       sec('Atributos', sub(i.attrs, { add: 'Atributo', make: () => ({ k: '', v: '' }), label: a => a.k || 'Atributo', row: a => h('div', { class: 'grid2' }, F.text(a, 'k', 'Nome'), F.text(a, 'v', 'Valor')) })),
       sec('Resistências', sub(i.resist, { add: 'Resistência', make: () => ({ dmg: 'slash', level: 'normal', mult: '' }), label: r => (LC.DMG.find(x => x[0] === r.dmg) || ['', 'Dano'])[1], row: r => h('div', { class: 'grid3' }, F.select(r, 'dmg', 'Dano', LC.DMG), F.select(r, 'level', 'Nível', LC.RES_LV), F.text(r, 'mult', 'Multiplicador (ex.: x1.5)')) })),
       sec('Efeitos do item', effChips(i.effects)),
-      sec('Habilidades', sub(i.skills, {
-        add: 'Habilidade', make: () => ({ id: LC.uid('k'), name: 'Nova habilidade', kind: 's1', sin: '', dmg: '', power: '', coin: '', coins: '', cost: '', cond: '', desc: '', effects: [] }), label: k => k.name || 'Habilidade',
-        row: k => { k.effects = k.effects || []; return [h('div', { class: 'grid2' }, F.text(k, 'name', 'Nome'), F.select(k, 'kind', 'Tipo', LC.SKILL_KINDS)),
-          h('div', { class: 'grid2' }, F.select(k, 'sin', 'Pecado', [['', '—'], ...LC.SINS]), F.select(k, 'dmg', 'Dano', [['', '—'], ...LC.DMG])),
-          h('div', { class: 'grid4' }, F.text(k, 'power', 'Poder'), F.text(k, 'coin', 'Moeda'), F.text(k, 'coins', 'Nº moedas'), F.text(k, 'cost', 'Custo')),
-          tierRange(k), F.text(k, 'cond', 'Condição'), F.area(k, 'desc', 'Descrição', 3), h('div', { class: 'fld' }, h('span', {}, 'Efeitos da habilidade'), effRows(k.effects))]; }
-      })),
+      sec('Habilidades', skillsEd(i.skills)),
       sec('Passivas', sub(i.passives, {
         add: 'Passiva', make: () => ({ name: 'Nova passiva', cond: '', desc: '', effects: [] }), label: k => k.name || 'Passiva',
         row: k => { k.effects = k.effects || []; return [F.text(k, 'name', 'Nome'), tierRange(k), F.text(k, 'cond', 'Condição'), F.area(k, 'desc', 'Descrição', 3), h('div', { class: 'fld' }, h('span', {}, 'Efeitos da passiva'), effRows(k.effects))]; }
@@ -2917,7 +3509,6 @@ window.LC = window.LC || {};
     }],
     drive: ['Drive', () => {
       const c = LC.S.camp; c.modes = c.modes || [];
-      const PHT = [['dialogue', 'Diálogo'], ['combat', 'Combate'], ['story', 'Cena'], ['reward', 'Recompensa']];
       /* editor do mapa: clique no vazio cria um marcador, arraste para mover */
       const mapEd = mo => {
         const box = h('div', { class: 'mapedit' + (mo.bg ? '' : ' noimg') });
@@ -2929,8 +3520,7 @@ window.LC = window.LC || {};
             p.addEventListener('pointerup', () => { if (!p._d) return; p._d = false; touch(box); });
             box.append(p); });
         };
-        box.addEventListener('dblclick', e => { if (e.target !== box && !e.target.closest('.art')) return; const r = box.getBoundingClientRect(); (mo.markers = mo.markers || []).push({ id: LC.uid('k'), name: 'Marcador ' + (mo.markers.length + 1), x: Math.round((e.clientX - r.left) / r.width * 1000) / 10, y: Math.round((e.clientY - r.top) / r.height * 1000) / 10, icon: '', iconArt: { x: 50, y: 50, s: 100 }, desc: '', done: false, cur: 0, phases: [], reward: { items: [] } }); touch(box); });
-        draw(); return wrap('Mapa — dê dois cliques no vazio para criar um marcador; arraste para mover (a ordem dos números é a ordem da campanha)', box, 'mapw');
+        draw(); return wrap('Mapa — arraste para mover os marcadores (a ordem dos números é a ordem da campanha)', box, 'mapw');
       };
       return [note('Cada modo é uma "campanha em mapa": você monta o mapa, os marcadores em ordem e as fases de cada um. Os jogadores só veem os marcadores já concluídos e o primeiro em aberto, e só as fases que você liberar. Para avançar e concluir, abra a página Drive no modo mestre.'),
       list(c.modes, {
@@ -2943,9 +3533,8 @@ window.LC = window.LC || {};
             label: (k, i) => (i + 1) + '. ' + (k.name || 'Marcador') + (k.done ? ' ✔' : ''),
             row: k => { k.reward = k.reward || { items: [] }; k.phases = k.phases || []; return [F.text(k, 'name', 'Nome'), F.area(k, 'desc', 'Descrição', 3), h('div', { class: 'grid3' }, F.num(k, 'x', 'Posição X (%)', 0, .5), F.num(k, 'y', 'Posição Y (%)', 0, .5), F.num(k, 'cur', 'Fase liberada (0 = a 1ª)', 0)),
               F.img(k, 'icon', 'Ícone do marcador (opcional)', 'icon'), F.frame(k, 'icon', 'iconArt', 'Enquadramento do ícone', 1), F.check(k, 'done', 'Concluído (libera o próximo marcador)'),
-              sec('Fases', sub(k.phases, { add: 'Nova fase', make: () => ({ id: LC.uid('ph'), type: 'dialogue', title: '', text: '', bg: '', bgArt: { x: 50, y: 50, s: 100 } }),
-                label: (p, i) => (i + 1) + '. ' + (PHT.find(t => t[0] === p.type) || ['', 'Fase'])[1] + (p.title ? ' · ' + p.title : ''),
-                row: p => [F.select(p, 'type', 'Tipo', PHT), F.text(p, 'title', 'Título'), F.area(p, 'text', 'Texto / diálogo / regras do combate', 4), F.img(p, 'bg', 'Fundo da fase (opcional)', 'banner'), F.frame(p, 'bg', 'bgArt', 'Enquadramento do fundo', 1.8)] })),
+              k.phases.length ? sec('Textos antigos deste marcador', sub(k.phases, { add: 'Texto', make: () => ({ id: LC.uid('ph'), type: 'story', title: '', text: '' }), label: p => p.title || 'Texto', row: p => [F.text(p, 'title', 'Título'), F.area(p, 'text', 'Texto', 4)] })) : '',
+              F.check(k, 'isCombat', 'Fase de combate (os inimigos são montados dentro da fase, na tela cheia)'),
               rewardEditor(k.reward, 'Recompensa ao concluir')]; } }))] }),
       note('Arquivos antigos do Drive (handouts) deixaram de aparecer; use as Notícias ou a Caixa de entrada para mandar materiais.')];
     }],
@@ -3075,6 +3664,6 @@ window.LC = window.LC || {};
 
 </script>
 <button id="mute" type="button" aria-label="Som" title="Ligar/desligar o som">🔊</button>
-<div id="ver">versão 2026-12-27 k (arquivo único)</div>
+<div id="ver">versão 2027-01-01 a (arquivo único)</div>
 </body>
 </html>
